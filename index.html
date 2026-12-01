@@ -1,15 +1,993 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KISAAN SHIELD</title>
+  <title>KISAAN SHIELD · Smart Crop Control & Protection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #0f1a0e;
+      padding: 1.2rem;
+      color: #e2f0de;
+    }
+
+    .dashboard {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0e2b0e, #1e4620, #2e7d32);
+      color: white;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem 2rem 1rem 1rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border: 1px solid #3a6b3a;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    .header h1 i {
+      color: #ffd966;
+      text-shadow: 0 0 12px #ffb800;
+    }
+
+    .header .status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 3rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #4caf50;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-badge i {
+      color: #81c784;
+    }
+
+    .pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card {
+      background: #162616;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      border: 1px solid #2a4a2a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #4caf50;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #81c784;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #2a4a2a;
+      padding-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-header i {
+      color: #ffd966;
+      width: 1.6rem;
+      text-align: center;
+    }
+
+    /* Sensor tiles */
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .sensor-tile {
+      background: #0e1e0e;
+      border-radius: 1rem;
+      padding: 0.9rem;
+      text-align: center;
+      border: 1px solid #2a4a2a;
+      transition: all 0.2s;
+    }
+
+    .sensor-tile:hover {
+      border-color: #81c784;
+      box-shadow: 0 0 12px rgba(129, 199, 132, 0.15);
+    }
+
+    .sensor-tile i {
+      font-size: 1.4rem;
+      color: #81c784;
+      margin-bottom: 0.3rem;
+    }
+
+    .sensor-tile .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #e2f0de;
+      line-height: 1.2;
+    }
+
+    .sensor-tile .label {
+      font-size: 0.7rem;
+      color: #8aa88a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sensor-tile .unit {
+      font-size: 0.8rem;
+      color: #8aa88a;
+    }
+
+    .sensor-tile.warn {
+      border-color: #ffb74d;
+    }
+
+    .sensor-tile.warn .value {
+      color: #ffb74d;
+    }
+
+    .sensor-tile.danger {
+      border-color: #ef5350;
+    }
+
+    .sensor-tile.danger .value {
+      color: #ef5350;
+    }
+
+    .sensor-tile.good {
+      border-color: #66bb6a;
+    }
+
+    /* Toggle switches */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #1f3a1f;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .toggle-label i {
+      color: #81c784;
+      width: 1.2rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #2a4a2a;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #aaa;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #2e7d32;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: #fff;
+    }
+
+    /* Valve buttons */
+    .valve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .valve-btn {
+      background: #0e1e0e;
+      border: 1px solid #2a4a2a;
+      border-radius: 0.8rem;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #e2f0de;
+      font-family: inherit;
+    }
+
+    .valve-btn:hover {
+      border-color: #81c784;
+    }
+
+    .valve-btn.on {
+      background: #1b3b1b;
+      border-color: #66bb6a;
+      box-shadow: 0 0 10px rgba(102, 187, 106, 0.3);
+    }
+
+    .valve-btn i {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #81c784;
+    }
+
+    .valve-btn.on i {
+      color: #ffd966;
+    }
+
+    .valve-btn .v-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .valve-btn .v-status {
+      font-size: 0.65rem;
+      color: #8aa88a;
+    }
+
+    /* Phone connection */
+    .phone-panel {
+      background: #0e1e0e;
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid #2a4a2a;
+    }
+
+    .phone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #1f3a1f;
+    }
+
+    .phone-row:last-child {
+      border-bottom: none;
+    }
+
+    .phone-row .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    .dot.green { background: #66bb6a; box-shadow: 0 0 6px #66bb6a; }
+    .dot.yellow { background: #ffb74d; box-shadow: 0 0 6px #ffb74d; }
+    .dot.red { background: #ef5350; box-shadow: 0 0 6px #ef5350; }
+
+    /* Weather strip */
+    .weather-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-around;
+      background: #0e1e0e;
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid #2a4a2a;
+    }
+
+    .weather-item {
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .weather-item i {
+      font-size: 1.3rem;
+      color: #ffd966;
+    }
+
+    .weather-item .w-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .weather-item .w-label {
+      font-size: 0.65rem;
+      color: #8aa88a;
+      text-transform: uppercase;
+    }
+
+    /* Alert list */
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      border-left: 3px solid;
+    }
+
+    .alert-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .alert-item i {
+      margin-top: 0.15rem;
+    }
+
+    .alert-warn {
+      background: #2a1e0e;
+      border-color: #ffb74d;
+      color: #ffd966;
+    }
+
+    .alert-danger {
+      background: #2a0e0e;
+      border-color: #ef5350;
+      color: #ff8a80;
+    }
+
+    .alert-info {
+      background: #0e1e2a;
+      border-color: #64b5f6;
+      color: #90caf9;
+    }
+
+    .alert-good {
+      background: #0e2a0e;
+      border-color: #66bb6a;
+      color: #a5d6a7;
+    }
+
+    /* Disease list */
+    .disease-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #1f3a1f;
+      font-size: 0.88rem;
+    }
+
+    .disease-row:last-child {
+      border-bottom: none;
+    }
+
+    .disease-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 1rem;
+      text-transform: uppercase;
+    }
+
+    .tag-high { background: #4a1e1e; color: #ff8a80; }
+    .tag-med { background: #4a3a1e; color: #ffd54f; }
+    .tag-low { background: #1e4a1e; color: #a5d6a7; }
+
+    /* Activity log */
+    .log {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      background: #0a140a;
+      border-radius: 0.8rem;
+      padding: 0.8rem;
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #1f3a1f;
+      color: #8aa88a;
+      line-height: 1.5;
+    }
+
+    .log .timestamp {
+      color: #4a6a4a;
+    }
+
+    .log .ok { color: #81c784; }
+    .log .warn { color: #ffb74d; }
+    .log .err { color: #ef5350; }
+    .log .info { color: #64b5f6; }
+
+    /* Buttons */
+    .btn {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #388e3c;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #4caf50;
+      color: #81c784;
+    }
+
+    .btn-outline:hover {
+      background: #1e3a1e;
+    }
+
+    .btn-danger {
+      background: #c62828;
+    }
+
+    .btn-danger:hover {
+      background: #e53935;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    /* Progress bars */
+    .progress-bar {
+      background: #0e1e0e;
+      border-radius: 1rem;
+      height: 8px;
+      overflow: hidden;
+      margin: 0.3rem 0;
+      border: 1px solid #2a4a2a;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 1rem;
+      transition: width 0.3s;
+    }
+
+    .fill-green { background: linear-gradient(90deg, #2e7d32, #66bb6a); }
+    .fill-yellow { background: linear-gradient(90deg, #f9a825, #ffd54f); }
+    .fill-red { background: linear-gradient(90deg, #c62828, #ef5350); }
+    .fill-blue { background: linear-gradient(90deg, #1565c0, #64b5f6); }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #8aa88a;
+    }
+
+    /* Phone mockup */
+    .phone-mock {
+      background: #0a140a;
+      border-radius: 1.2rem;
+      padding: 0.8rem;
+      border: 2px solid #2a4a2a;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: #0e1e0e;
+      border-radius: 0.8rem;
+      padding: 0.8rem;
+      min-height: 200px;
+    }
+
+    .phone-screen .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #8aa88a;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #1f3a1f;
+    }
+
+    .phone-app-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      font-size: 0.75rem;
+    }
+
+    .phone-app-row i {
+      color: #81c784;
+      width: 1rem;
+    }
+
+    .phone-app-row .val {
+      margin-left: auto;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      background: #162616;
+      border-radius: 1.2rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid #2a4a2a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #8aa88a;
+      margin-top: 1rem;
+    }
+
+    .footer strong {
+      color: #81c784;
+    }
+
+    .tag {
+      background: #1e3a1e;
+      border-radius: 1rem;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      color: #81c784;
+      border: 1px solid #2a4a2a;
+      display: inline-block;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0.6rem; }
+      .header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .header h1 { font-size: 1.5rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <h1>🌾 KISAAN SHIELD</h1>
-  <p>Smart Crop Safety & Agricultural Knowledge Platform</p>
-  <p>Helping farmers protect their crops with technology.</p>
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1><i class="fas fa-shield-halved"></i> KISAAN SHIELD</h1>
+    <div class="status">
+      <div class="status-badge"><i class="fas fa-circle pulse" style="color:#66bb6a; font-size:0.6rem;"></i> SYSTEM ONLINE</div>
+      <div class="status-badge"><i class="fas fa-wifi"></i> ESP32 · 4G</div>
+      <div class="status-badge"><i class="fas fa-satellite-dish"></i> 12 sensors</div>
+      <div class="status-badge"><i class="fas fa-clock"></i> <span id="liveTime">--:--</span></div>
+    </div>
+  </div>
+
+  <!-- ROW 1: SENSORS + VALVES + PHONE -->
+  <div class="grid-2">
+    <!-- SENSOR MONITORING -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-microchip"></i> Live field sensors</div>
+      <div class="sensor-grid">
+        <div class="sensor-tile good">
+          <i class="fas fa-droplet"></i>
+          <div class="value">42<span class="unit">%</span></div>
+          <div class="label">Soil Moisture</div>
+        </div>
+        <div class="sensor-tile good">
+          <i class="fas fa-temperature-half"></i>
+          <div class="value">26<span class="unit">°C</span></div>
+          <div class="label">Soil Temp</div>
+        </div>
+        <div class="sensor-tile">
+          <i class="fas fa-wind"></i>
+          <div class="value">14<span class="unit">km/h</span></div>
+          <div class="label">Wind Speed</div>
+        </div>
+        <div class="sensor-tile good">
+          <i class="fas fa-water"></i>
+          <div class="value">6.8<span class="unit">pH</span></div>
+          <div class="label">Soil pH</div>
+        </div>
+        <div class="sensor-tile warn">
+          <i class="fas fa-sun"></i>
+          <div class="value">7.2<span class="unit">h</span></div>
+          <div class="label">Sunlight</div>
+        </div>
+        <div class="sensor-tile danger">
+          <i class="fas fa-seedling"></i>
+          <div class="value">High</div>
+          <div class="label">Disease Risk</div>
+        </div>
+      </div>
+      <div style="margin-top:0.8rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <div style="flex:1;">
+          <div class="progress-label"><span><i class="fas fa-droplet"></i> Moisture</span><span>42%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:42%"></div></div>
+        </div>
+        <div style="flex:1;">
+          <div class="progress-label"><span><i class="fas fa-battery-three-quarters"></i> Battery</span><span>78%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-green" style="width:78%"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:0.6rem; font-size:0.75rem; color:#8aa88a;">
+        <i class="fas fa-location-dot"></i> Field: Ludhiana, Punjab · Node: KS-04 · Signal: -62 dBm
+      </div>
+    </div>
+
+    <!-- VALVE / TAP CONTROLS -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-faucet"></i> Smart valve control</div>
+      <div class="valve-grid">
+        <div class="valve-btn on" onclick="toggleValve(this)">
+          <i class="fas fa-faucet-drip"></i>
+          <div class="v-label">Zone A</div>
+          <div class="v-status">OPEN</div>
+        </div>
+        <div class="valve-btn" onclick="toggleValve(this)">
+          <i class="fas fa-faucet-drip"></i>
+          <div class="v-label">Zone B</div>
+          <div class="v-status">CLOSED</div>
+        </div>
+        <div class="valve-btn" onclick="toggleValve(this)">
+          <i class="fas fa-faucet-drip"></i>
+          <div class="v-label">Zone C</div>
+          <div class="v-status">CLOSED</div>
+        </div>
+        <div class="valve-btn on" onclick="toggleValve(this)">
+          <i class="fas fa-faucet-drip"></i>
+          <div class="v-label">Drip Line</div>
+          <div class="v-status">OPEN</div>
+        </div>
+        <div class="valve-btn" onclick="toggleValve(this)">
+          <i class="fas fa-spray-can"></i>
+          <div class="v-label">Pesticide</div>
+          <div class="v-status">OFF</div>
+        </div>
+        <div class="valve-btn" onclick="toggleValve(this)">
+          <i class="fas fa-fan"></i>
+          <div class="v-label">Ventilation</div>
+          <div class="v-status">OFF</div>
+        </div>
+      </div>
+      <div class="toggle-row" style="margin-top:0.8rem;">
+        <div class="toggle-label"><i class="fas fa-robot"></i> Auto-irrigation (AI mode)</div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label"><i class="fas fa-cloud-rain"></i> Rain override</div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label"><i class="fas fa-biohazard"></i> Auto pesticide spray</div>
+        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="logEvent('Manual irrigation triggered for all zones','info')"><i class="fas fa-play"></i> Run all</button>
+        <button class="btn btn-danger" onclick="logEvent('Emergency stop — all valves closed','err')"><i class="fas fa-stop"></i> Stop all</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: PHONE APP + WEATHER + ALERTS -->
+  <div class="grid-2">
+    <!-- PHONE CONNECTIVITY -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-mobile-screen-button"></i> Phone app connection</div>
+      <div class="phone-mock">
+        <div class="phone-screen">
+          <div class="app-header">
+            <span><i class="fas fa-shield-halved" style="color:#81c784;"></i> KISAAN SHIELD</span>
+            <span><i class="fas fa-wifi"></i> 4G</span>
+          </div>
+          <div class="phone-app-row"><i class="fas fa-droplet"></i> Soil moisture <span class="val">42%</span></div>
+          <div class="phone-app-row"><i class="fas fa-temperature-half"></i> Soil temp <span class="val">26°C</span></div>
+          <div class="phone-app-row"><i class="fas fa-faucet"></i> Valve A <span class="val" style="color:#66bb6a;">OPEN</span></div>
+          <div class="phone-app-row"><i class="fas fa-faucet"></i> Valve B <span class="val" style="color:#8aa88a;">CLOSED</span></div>
+          <div class="phone-app-row"><i class="fas fa-cloud-sun"></i> Weather <span class="val">Clear</span></div>
+          <div class="phone-app-row"><i class="fas fa-bell"></i> Alerts <span class="val" style="color:#ffb74d;">2</span></div>
+          <div style="margin-top:0.5rem; font-size:0.65rem; color:#4a6a4a; text-align:center;">
+            <i class="fas fa-circle" style="color:#66bb6a; font-size:0.4rem;"></i> Connected · 12ms
+          </div>
+        </div>
+      </div>
+      <div class="phone-panel" style="margin-top:0.8rem;">
+        <div class="phone-row"><span><span class="dot green"></span> Device: iPhone 14</span><span>Connected</span></div>
+        <div class="phone-row"><span><span class="dot green"></span> Device: Redmi Note 12</span><span>Connected</span></div>
+        <div class="phone-row"><span><span class="dot yellow"></span> Device: Nokia 3310</span><span>Low battery</span></div>
+        <div class="phone-row"><span><i class="fas fa-cloud-upload-alt"></i> Last sync</span><span>2 min ago</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="logEvent('Phone app pushed latest sensor data','ok')"><i class="fas fa-sync"></i> Sync now</button>
+        <button class="btn btn-outline" onclick="logEvent('SMS alert sent to 3 farmers','info')"><i class="fas fa-sms"></i> Send SMS</button>
+      </div>
+    </div>
+
+    <!-- WEATHER + ALERTS -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-cloud-sun-rain"></i> Weather & risk alerts</div>
+      <div class="weather-strip">
+        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">32°C</div><div class="w-label">Now</div></div>
+        <div class="weather-item"><i class="fas fa-droplet"></i><div class="w-val">58%</div><div class="w-label">Humidity</div></div>
+        <div class="weather-item"><i class="fas fa-wind"></i><div class="w-val">14</div><div class="w-label">km/h</div></div>
+        <div class="weather-item"><i class="fas fa-cloud-rain"></i><div class="w-val">10%</div><div class="w-label">Rain</div></div>
+        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">7.2</div><div class="w-label">UV</div></div>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <div class="alert-item alert-warn"><i class="fas fa-triangle-exclamation"></i> <div><strong>Yellow rust risk</strong> — wheat in your area. High humidity. Inspect leaves.</div></div>
+        <div class="alert-item alert-danger"><i class="fas fa-bug"></i> <div><strong>Whitefly alert</strong> — cotton zone. Consider neem spray.</div></div>
+        <div class="alert-item alert-info"><i class="fas fa-cloud-sun"></i> <div><strong>Weather:</strong> Clear next 24h. No rain expected.</div></div>
+        <div class="alert-item alert-good"><i class="fas fa-check-circle"></i> <div><strong>Irrigation:</strong> Auto-scheduled at 6:00 AM tomorrow.</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="logEvent('Pincode updated to 141001 — weather refreshed','info')"><i class="fas fa-map-pin"></i> Update pincode</button>
+        <button class="btn btn-outline" onclick="logEvent('Alert preferences saved','ok')"><i class="fas fa-bell"></i> Alert settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: DISEASE DATABASE + TRADITIONAL + ACTIVITY -->
+  <div class="grid">
+    <!-- DISEASE DATABASE -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-leaf"></i> Crop disease watch</div>
+      <div class="disease-row"><span>🌾 Wheat — Yellow rust</span><span class="disease-tag tag-high">High</span></div>
+      <div class="disease-row"><span>🌾 Wheat — Loose smut</span><span class="disease-tag tag-med">Medium</span></div>
+      <div class="disease-row"><span>🍚 Rice — Blast</span><span class="disease-tag tag-high">High</span></div>
+      <div class="disease-row"><span>🍚 Rice — Bacterial blight</span><span class="disease-tag tag-med">Medium</span></div>
+      <div class="disease-row"><span>🌿 Cotton — Leaf curl</span><span class="disease-tag tag-high">High</span></div>
+      <div class="disease-row"><span>🌿 Cotton — Wilt</span><span class="disease-tag tag-low">Low</span></div>
+      <div style="margin-top:0.6rem; font-size:0.75rem; color:#8aa88a;">
+        <i class="fas fa-camera"></i> FASAL RAKSHAK: upload photo → AI diagnosis
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="logEvent('Photo uploaded for FASAL RAKSHAK analysis','info')"><i class="fas fa-camera"></i> Upload crop photo</button>
+      </div>
+    </div>
+
+    <!-- TRADITIONAL TECHNIQUES -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-hand-sparkles"></i> Traditional techniques</div>
+      <div style="font-size:0.85rem; line-height:1.8;">
+        <div><i class="fas fa-rotate" style="color:#81c784;"></i> <strong>Crop rotation</strong> — break disease cycles</div>
+        <div><i class="fas fa-layer-group" style="color:#81c784;"></i> <strong>Mulching</strong> — conserve moisture, suppress weeds</div>
+        <div><i class="fas fa-bug-slash" style="color:#81c784;"></i> <strong>Natural pest control</strong> — neem, companion planting</div>
+        <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong>Mixed cropping</strong> — reduce risk, boost biodiversity</div>
+        <div><i class="fas fa-recycle" style="color:#81c784;"></i> <strong>Compost / vermicompost</strong> — soil health</div>
+      </div>
+      <div style="margin-top:0.8rem; background:#0e1e0e; border-radius:0.8rem; padding:0.7rem; font-size:0.8rem; border:1px solid #2a4a2a;">
+        <i class="fas fa-lightbulb" style="color:#ffd966;"></i> <strong>Research question:</strong> Combine traditional knowledge + modern tech to protect crops from diseases & risks.
+      </div>
+    </div>
+
+    <!-- ACTIVITY LOG -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-terminal"></i> System activity log</div>
+      <div class="log" id="logContainer">
+        <div><span class="timestamp">[06:00]</span> <span class="ok">✓</span> Auto-irrigation completed — Zone A</div>
+        <div><span class="timestamp">[05:45]</span> <span class="info">ℹ</span> Weather API synced — clear sky</div>
+        <div><span class="timestamp">[05:30]</span> <span class="warn">⚠</span> Yellow rust risk detected for wheat</div>
+        <div><span class="timestamp">[05:15]</span> <span class="ok">✓</span> Phone app connected — iPhone 14</div>
+        <div><span class="timestamp">[05:00]</span> <span class="info">ℹ</span> Sensor readings: 42% moisture, 26°C</div>
+        <div><span class="timestamp">[04:30]</span> <span class="err">✗</span> Valve C — timeout, retrying</div>
+        <div><span class="timestamp">[04:00]</span> <span class="ok">✓</span> System boot — all sensors online</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="clearLog()"><i class="fas fa-trash"></i> Clear log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: PROJECT STRUCTURE + GOVERNMENT + HEALTH -->
+  <div class="grid-2">
+    <!-- PROJECT STRUCTURE -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-diagram-project"></i> Project structure</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <div style="flex:1; min-width:140px; background:#0e1e0e; border-radius:1rem; padding:0.8rem; border:1px solid #2a4a2a;">
+          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-user"></i> Personal support</div>
+          <div style="font-size:0.78rem; color:#8aa88a;">Arduino sensors · soil moisture · field condition · local alerts</div>
+        </div>
+        <div style="flex:1; min-width:140px; background:#0e1e0e; border-radius:1rem; padding:0.8rem; border:1px solid #2a4a2a;">
+          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-users"></i> Community</div>
+          <div style="font-size:0.78rem; color:#8aa88a;">Nearby crops · pincode · sowing date · weather & risk info</div>
+        </div>
+      </div>
+      <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
+        <span class="tag"><i class="fas fa-check"></i> KISAAN SHIELD</span>
+        <span class="tag"><i class="fas fa-check"></i> KISAAN MITRA</span>
+        <span class="tag"><i class="fas fa-check"></i> FASAL RAKSHAK</span>
+        <span class="tag"><i class="fas fa-language"></i> Punjabi + voice</span>
+      </div>
+    </div>
+
+    <!-- GOVERNMENT SCHEMES + HEALTH -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-file-lines"></i> Govt schemes & field health</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <div style="flex:1; min-width:140px;">
+          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-indian-rupee-sign"></i> Schemes</div>
+          <div style="font-size:0.78rem; line-height:1.7;">
+            <div>PM-KISAN · income support</div>
+            <div>Punjab crop insurance</div>
+            <div>Soil Health Card</div>
+          </div>
+        </div>
+        <div style="flex:1; min-width:140px;">
+          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-heart-pulse"></i> Field health</div>
+          <div class="progress-label"><span>Soil quality</span><span>78%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-green" style="width:78%"></div></div>
+          <div class="progress-label" style="margin-top:0.3rem;"><span>Crop health</span><span>65%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:65%"></div></div>
+          <div class="progress-label" style="margin-top:0.3rem;"><span>Water efficiency</span><span>82%</span></div>
+          <div class="progress-bar"><div class="progress-fill fill-blue" style="width:82%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong>KISAAN SHIELD</strong> · Science exhibition · smart farming control system</div>
+    <div><i class="fas fa-database"></i> Sources: PAU · ICAR · <span class="tag">research in progress</span></div>
+  </div>
+
+</div>
+
+<script>
+  // Live clock
+  function updateTime() {
+    const now = new Date();
+    document.getElementById('liveTime').textContent =
+      now.getHours().toString().padStart(2, '0') + ':' +
+      now.getMinutes().toString().padStart(2, '0') + ':' +
+      now.getSeconds().toString().padStart(2, '0');
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Toggle valve
+  function toggleValve(el) {
+    el.classList.toggle('on');
+    const statusEl = el.querySelector('.v-status');
+    const label = el.querySelector('.v-label').textContent;
+    if (el.classList.contains('on')) {
+      statusEl.textContent = 'OPEN';
+      statusEl.style.color = '#66bb6a';
+      logEvent(`Valve ${label} OPENED`, 'ok');
+    } else {
+      statusEl.textContent = 'CLOSED';
+      statusEl.style.color = '#8aa88a';
+      logEvent(`Valve ${label} CLOSED`, 'info');
+    }
+  }
+
+  // Log event
+  function logEvent(msg, type) {
+    const log = document.getElementById('logContainer');
+    const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const icons = { ok: '✓', warn: '⚠', err: '✗', info: 'ℹ' };
+    const cls = { ok: 'ok', warn: 'warn', err: 'err', info: 'info' };
+    const div = document.createElement('div');
+    div.innerHTML = `<span class="timestamp">[${time}]</span> <span class="${cls[type] || 'info'}">${icons[type] || 'ℹ'}</span> ${msg}`;
+    log.insertBefore(div, log.firstChild);
+    // keep max 20 entries
+    while (log.children.length > 20) log.removeChild(log.lastChild);
+  }
+
+  // Clear log
+  function clearLog() {
+    document.getElementById('logContainer').innerHTML = '';
+    logEvent('Log cleared', 'info');
+  }
+
+  // Simulate live sensor updates
+  setInterval(() => {
+    const tiles = document.querySelectorAll('.sensor-tile .value');
+    if (tiles.length >= 2) {
+      // moisture fluctuate
+      const moisture = 38 + Math.floor(Math.random() * 10);
+      if (tiles[0]) tiles[0].innerHTML = moisture + '<span class="unit">%</span>';
+      // temp fluctuate
+      const temp = 24 + Math.floor(Math.random() * 5);
+      if (tiles[1]) tiles[1].innerHTML = temp + '<span class="unit">°C</span>';
+    }
+  }, 8000);
+
+  // Console welcome
+  console.log('%c🌾 KISAAN SHIELD · Smart Crop Control System', 'font-size:16px; font-weight:bold; color:#81c784;');
+  console.log('%cAll controls simulated — ready for demo.', 'color:#8aa88a;');
+</script>
 </body>
 </html>
-
