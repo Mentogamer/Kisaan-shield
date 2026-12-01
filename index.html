@@ -17,6 +17,7 @@
       background: #0f1a0e;
       padding: 1.2rem;
       color: #e2f0de;
+      transition: background 0.3s;
     }
 
     .dashboard {
@@ -24,7 +25,121 @@
       margin: 0 auto;
     }
 
-    /* Header */
+    /* ---------- LANGUAGE & SEARCH BAR ---------- */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      background: #162616;
+      border-radius: 1.2rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid #2a4a2a;
+    }
+
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0e1e0e;
+      border-radius: 2rem;
+      padding: 0.2rem 0.8rem 0.2rem 1rem;
+      border: 1px solid #2a4a2a;
+    }
+
+    .lang-selector i {
+      color: #ffd966;
+      font-size: 0.9rem;
+    }
+
+    .lang-selector select {
+      background: transparent;
+      border: none;
+      color: #e2f0de;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.3rem;
+      cursor: pointer;
+      outline: none;
+      max-width: 180px;
+    }
+
+    .lang-selector select option {
+      background: #162616;
+      color: #e2f0de;
+    }
+
+    .search-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #0e1e0e;
+      border-radius: 2rem;
+      padding: 0.2rem 1rem;
+      border: 1px solid #2a4a2a;
+      min-width: 200px;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrap:focus-within {
+      border-color: #66bb6a;
+    }
+
+    .search-wrap i {
+      color: #8aa88a;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+
+    .search-wrap input {
+      background: transparent;
+      border: none;
+      color: #e2f0de;
+      font-size: 0.85rem;
+      padding: 0.5rem 0;
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-wrap input::placeholder {
+      color: #4a6a4a;
+    }
+
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: #8aa88a;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.2rem 0.4rem;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    .search-results-info {
+      font-size: 0.7rem;
+      color: #8aa88a;
+      padding: 0 1rem 0.4rem;
+    }
+
+    .highlight {
+      background: #ffd96644;
+      border-radius: 2px;
+      outline: 1px solid #ffd966;
+      animation: highlightPulse 1.5s ease;
+    }
+
+    @keyframes highlightPulse {
+      0% { background: #ffd96666; }
+      100% { background: #ffd96622; }
+    }
+
+    /* ---------- HEADER ---------- */
     .header {
       background: linear-gradient(135deg, #0e2b0e, #1e4620, #2e7d32);
       color: white;
@@ -86,7 +201,7 @@
       100% { opacity: 0.4; }
     }
 
-    /* Grid layout */
+    /* ---------- GRID ---------- */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -134,7 +249,7 @@
       text-align: center;
     }
 
-    /* Sensor tiles */
+    /* ---------- SENSOR TILES ---------- */
     .sensor-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -180,27 +295,13 @@
       color: #8aa88a;
     }
 
-    .sensor-tile.warn {
-      border-color: #ffb74d;
-    }
+    .sensor-tile.warn { border-color: #ffb74d; }
+    .sensor-tile.warn .value { color: #ffb74d; }
+    .sensor-tile.danger { border-color: #ef5350; }
+    .sensor-tile.danger .value { color: #ef5350; }
+    .sensor-tile.good { border-color: #66bb6a; }
 
-    .sensor-tile.warn .value {
-      color: #ffb74d;
-    }
-
-    .sensor-tile.danger {
-      border-color: #ef5350;
-    }
-
-    .sensor-tile.danger .value {
-      color: #ef5350;
-    }
-
-    .sensor-tile.good {
-      border-color: #66bb6a;
-    }
-
-    /* Toggle switches */
+    /* ---------- TOGGLES ---------- */
     .toggle-row {
       display: flex;
       justify-content: space-between;
@@ -273,7 +374,7 @@
       background-color: #fff;
     }
 
-    /* Valve buttons */
+    /* ---------- VALVE BUTTONS ---------- */
     .valve-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -323,7 +424,7 @@
       color: #8aa88a;
     }
 
-    /* Phone connection */
+    /* ---------- PHONE PANEL ---------- */
     .phone-panel {
       background: #0e1e0e;
       border-radius: 1rem;
@@ -356,7 +457,7 @@
     .dot.yellow { background: #ffb74d; box-shadow: 0 0 6px #ffb74d; }
     .dot.red { background: #ef5350; box-shadow: 0 0 6px #ef5350; }
 
-    /* Weather strip */
+    /* ---------- WEATHER ---------- */
     .weather-strip {
       display: flex;
       flex-wrap: wrap;
@@ -389,7 +490,7 @@
       text-transform: uppercase;
     }
 
-    /* Alert list */
+    /* ---------- ALERTS ---------- */
     .alert-item {
       display: flex;
       align-items: flex-start;
@@ -401,39 +502,16 @@
       border-left: 3px solid;
     }
 
-    .alert-item:last-child {
-      margin-bottom: 0;
-    }
+    .alert-item:last-child { margin-bottom: 0; }
 
-    .alert-item i {
-      margin-top: 0.15rem;
-    }
+    .alert-item i { margin-top: 0.15rem; }
 
-    .alert-warn {
-      background: #2a1e0e;
-      border-color: #ffb74d;
-      color: #ffd966;
-    }
+    .alert-warn { background: #2a1e0e; border-color: #ffb74d; color: #ffd966; }
+    .alert-danger { background: #2a0e0e; border-color: #ef5350; color: #ff8a80; }
+    .alert-info { background: #0e1e2a; border-color: #64b5f6; color: #90caf9; }
+    .alert-good { background: #0e2a0e; border-color: #66bb6a; color: #a5d6a7; }
 
-    .alert-danger {
-      background: #2a0e0e;
-      border-color: #ef5350;
-      color: #ff8a80;
-    }
-
-    .alert-info {
-      background: #0e1e2a;
-      border-color: #64b5f6;
-      color: #90caf9;
-    }
-
-    .alert-good {
-      background: #0e2a0e;
-      border-color: #66bb6a;
-      color: #a5d6a7;
-    }
-
-    /* Disease list */
+    /* ---------- DISEASE ROW ---------- */
     .disease-row {
       display: flex;
       justify-content: space-between;
@@ -443,9 +521,7 @@
       font-size: 0.88rem;
     }
 
-    .disease-row:last-child {
-      border-bottom: none;
-    }
+    .disease-row:last-child { border-bottom: none; }
 
     .disease-tag {
       font-size: 0.65rem;
@@ -459,7 +535,7 @@
     .tag-med { background: #4a3a1e; color: #ffd54f; }
     .tag-low { background: #1e4a1e; color: #a5d6a7; }
 
-    /* Activity log */
+    /* ---------- LOG ---------- */
     .log {
       font-family: 'Courier New', monospace;
       font-size: 0.75rem;
@@ -473,16 +549,13 @@
       line-height: 1.5;
     }
 
-    .log .timestamp {
-      color: #4a6a4a;
-    }
-
+    .log .timestamp { color: #4a6a4a; }
     .log .ok { color: #81c784; }
     .log .warn { color: #ffb74d; }
     .log .err { color: #ef5350; }
     .log .info { color: #64b5f6; }
 
-    /* Buttons */
+    /* ---------- BUTTONS ---------- */
     .btn {
       background: #2e7d32;
       color: white;
@@ -510,17 +583,10 @@
       color: #81c784;
     }
 
-    .btn-outline:hover {
-      background: #1e3a1e;
-    }
+    .btn-outline:hover { background: #1e3a1e; }
 
-    .btn-danger {
-      background: #c62828;
-    }
-
-    .btn-danger:hover {
-      background: #e53935;
-    }
+    .btn-danger { background: #c62828; }
+    .btn-danger:hover { background: #e53935; }
 
     .btn-row {
       display: flex;
@@ -529,7 +595,7 @@
       margin-top: 0.8rem;
     }
 
-    /* Progress bars */
+    /* ---------- PROGRESS ---------- */
     .progress-bar {
       background: #0e1e0e;
       border-radius: 1rem;
@@ -557,7 +623,7 @@
       color: #8aa88a;
     }
 
-    /* Phone mockup */
+    /* ---------- PHONE MOCK ---------- */
     .phone-mock {
       background: #0a140a;
       border-radius: 1.2rem;
@@ -603,7 +669,7 @@
       font-weight: 600;
     }
 
-    /* Footer */
+    /* ---------- FOOTER ---------- */
     .footer {
       background: #162616;
       border-radius: 1.2rem;
@@ -618,9 +684,7 @@
       margin-top: 1rem;
     }
 
-    .footer strong {
-      color: #81c784;
-    }
+    .footer strong { color: #81c784; }
 
     .tag {
       background: #1e3a1e;
@@ -637,296 +701,848 @@
       .header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
       .header h1 { font-size: 1.5rem; }
       .grid-2 { grid-template-columns: 1fr; }
+      .top-bar { flex-direction: column; align-items: stretch; }
+      .lang-selector { justify-content: space-between; }
     }
   </style>
 </head>
 <body>
 <div class="dashboard">
 
-  <!-- HEADER -->
+  <!-- ===== TOP BAR: LANGUAGE + SEARCH ===== -->
+  <div class="top-bar">
+    <div class="lang-selector">
+      <i class="fas fa-language"></i>
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="as">অসমীয়া (Assamese)</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="sa">संस्कृतम् (Sanskrit)</option>
+        <option value="kok">कोंकणी (Konkani)</option>
+        <option value="mni">ꯃꯤꯇꯩ (Manipuri)</option>
+        <option value="ne">नेपाली (Nepali)</option>
+        <option value="sd">سنڌي (Sindhi)</option>
+        <option value="ks">کٲشُر (Kashmiri)</option>
+        <option value="doi">डोगरी (Dogri)</option>
+        <option value="ru">Русский (Russian)</option>
+      </select>
+    </div>
+
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search sensors, valves, diseases, alerts…" oninput="performSearch()">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="status-badge" style="margin-left:auto;">
+      <i class="fas fa-globe"></i> <span id="currentLangLabel">English</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
   <div class="header">
     <h1><i class="fas fa-shield-halved"></i> KISAAN SHIELD</h1>
     <div class="status">
-      <div class="status-badge"><i class="fas fa-circle pulse" style="color:#66bb6a; font-size:0.6rem;"></i> SYSTEM ONLINE</div>
+      <div class="status-badge"><i class="fas fa-circle pulse" style="color:#66bb6a; font-size:0.6rem;"></i> <span data-i18n="sysOnline">SYSTEM ONLINE</span></div>
       <div class="status-badge"><i class="fas fa-wifi"></i> ESP32 · 4G</div>
-      <div class="status-badge"><i class="fas fa-satellite-dish"></i> 12 sensors</div>
+      <div class="status-badge"><i class="fas fa-satellite-dish"></i> 12 <span data-i18n="sensors">sensors</span></div>
       <div class="status-badge"><i class="fas fa-clock"></i> <span id="liveTime">--:--</span></div>
     </div>
   </div>
 
-  <!-- ROW 1: SENSORS + VALVES + PHONE -->
+  <!-- ===== ROW 1 ===== -->
   <div class="grid-2">
-    <!-- SENSOR MONITORING -->
+    <!-- SENSORS -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-microchip"></i> Live field sensors</div>
+      <div class="card-header"><i class="fas fa-microchip"></i> <span data-i18n="liveSensors">Live field sensors</span></div>
       <div class="sensor-grid">
         <div class="sensor-tile good">
           <i class="fas fa-droplet"></i>
           <div class="value">42<span class="unit">%</span></div>
-          <div class="label">Soil Moisture</div>
+          <div class="label" data-i18n="soilMoisture">Soil Moisture</div>
         </div>
         <div class="sensor-tile good">
           <i class="fas fa-temperature-half"></i>
           <div class="value">26<span class="unit">°C</span></div>
-          <div class="label">Soil Temp</div>
+          <div class="label" data-i18n="soilTemp">Soil Temp</div>
         </div>
         <div class="sensor-tile">
           <i class="fas fa-wind"></i>
           <div class="value">14<span class="unit">km/h</span></div>
-          <div class="label">Wind Speed</div>
+          <div class="label" data-i18n="windSpeed">Wind Speed</div>
         </div>
         <div class="sensor-tile good">
           <i class="fas fa-water"></i>
           <div class="value">6.8<span class="unit">pH</span></div>
-          <div class="label">Soil pH</div>
+          <div class="label" data-i18n="soilPH">Soil pH</div>
         </div>
         <div class="sensor-tile warn">
           <i class="fas fa-sun"></i>
           <div class="value">7.2<span class="unit">h</span></div>
-          <div class="label">Sunlight</div>
+          <div class="label" data-i18n="sunlight">Sunlight</div>
         </div>
         <div class="sensor-tile danger">
           <i class="fas fa-seedling"></i>
-          <div class="value">High</div>
-          <div class="label">Disease Risk</div>
+          <div class="value" data-i18n="high">High</div>
+          <div class="label" data-i18n="diseaseRisk">Disease Risk</div>
         </div>
       </div>
       <div style="margin-top:0.8rem; display:flex; gap:1rem; flex-wrap:wrap;">
         <div style="flex:1;">
-          <div class="progress-label"><span><i class="fas fa-droplet"></i> Moisture</span><span>42%</span></div>
+          <div class="progress-label"><span><i class="fas fa-droplet"></i> <span data-i18n="moisture">Moisture</span></span><span>42%</span></div>
           <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:42%"></div></div>
         </div>
         <div style="flex:1;">
-          <div class="progress-label"><span><i class="fas fa-battery-three-quarters"></i> Battery</span><span>78%</span></div>
+          <div class="progress-label"><span><i class="fas fa-battery-three-quarters"></i> <span data-i18n="battery">Battery</span></span><span>78%</span></div>
           <div class="progress-bar"><div class="progress-fill fill-green" style="width:78%"></div></div>
         </div>
       </div>
       <div style="margin-top:0.6rem; font-size:0.75rem; color:#8aa88a;">
-        <i class="fas fa-location-dot"></i> Field: Ludhiana, Punjab · Node: KS-04 · Signal: -62 dBm
+        <i class="fas fa-location-dot"></i> <span data-i18n="fieldInfo">Field: Ludhiana, Punjab · Node: KS-04 · Signal: -62 dBm</span>
       </div>
     </div>
 
-    <!-- VALVE / TAP CONTROLS -->
+    <!-- VALVES -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-faucet"></i> Smart valve control</div>
+      <div class="card-header"><i class="fas fa-faucet"></i> <span data-i18n="valveControl">Smart valve control</span></div>
       <div class="valve-grid">
         <div class="valve-btn on" onclick="toggleValve(this)">
           <i class="fas fa-faucet-drip"></i>
-          <div class="v-label">Zone A</div>
-          <div class="v-status">OPEN</div>
+          <div class="v-label" data-i18n="zoneA">Zone A</div>
+          <div class="v-status" data-i18n="open">OPEN</div>
         </div>
         <div class="valve-btn" onclick="toggleValve(this)">
           <i class="fas fa-faucet-drip"></i>
-          <div class="v-label">Zone B</div>
-          <div class="v-status">CLOSED</div>
+          <div class="v-label" data-i18n="zoneB">Zone B</div>
+          <div class="v-status" data-i18n="closed">CLOSED</div>
         </div>
         <div class="valve-btn" onclick="toggleValve(this)">
           <i class="fas fa-faucet-drip"></i>
-          <div class="v-label">Zone C</div>
-          <div class="v-status">CLOSED</div>
+          <div class="v-label" data-i18n="zoneC">Zone C</div>
+          <div class="v-status" data-i18n="closed">CLOSED</div>
         </div>
         <div class="valve-btn on" onclick="toggleValve(this)">
           <i class="fas fa-faucet-drip"></i>
-          <div class="v-label">Drip Line</div>
-          <div class="v-status">OPEN</div>
+          <div class="v-label" data-i18n="dripLine">Drip Line</div>
+          <div class="v-status" data-i18n="open">OPEN</div>
         </div>
         <div class="valve-btn" onclick="toggleValve(this)">
           <i class="fas fa-spray-can"></i>
-          <div class="v-label">Pesticide</div>
-          <div class="v-status">OFF</div>
+          <div class="v-label" data-i18n="pesticide">Pesticide</div>
+          <div class="v-status" data-i18n="off">OFF</div>
         </div>
         <div class="valve-btn" onclick="toggleValve(this)">
           <i class="fas fa-fan"></i>
-          <div class="v-label">Ventilation</div>
-          <div class="v-status">OFF</div>
+          <div class="v-label" data-i18n="ventilation">Ventilation</div>
+          <div class="v-status" data-i18n="off">OFF</div>
         </div>
       </div>
       <div class="toggle-row" style="margin-top:0.8rem;">
-        <div class="toggle-label"><i class="fas fa-robot"></i> Auto-irrigation (AI mode)</div>
+        <div class="toggle-label"><i class="fas fa-robot"></i> <span data-i18n="autoIrrigation">Auto-irrigation (AI mode)</span></div>
         <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <div class="toggle-label"><i class="fas fa-cloud-rain"></i> Rain override</div>
+        <div class="toggle-label"><i class="fas fa-cloud-rain"></i> <span data-i18n="rainOverride">Rain override</span></div>
         <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <div class="toggle-label"><i class="fas fa-biohazard"></i> Auto pesticide spray</div>
+        <div class="toggle-label"><i class="fas fa-biohazard"></i> <span data-i18n="autoPesticide">Auto pesticide spray</span></div>
         <label class="switch"><input type="checkbox"><span class="slider"></span></label>
       </div>
       <div class="btn-row">
-        <button class="btn" onclick="logEvent('Manual irrigation triggered for all zones','info')"><i class="fas fa-play"></i> Run all</button>
-        <button class="btn btn-danger" onclick="logEvent('Emergency stop — all valves closed','err')"><i class="fas fa-stop"></i> Stop all</button>
+        <button class="btn" onclick="logEvent(i18n[currentLang].manualIrrigation,'info')"><i class="fas fa-play"></i> <span data-i18n="runAll">Run all</span></button>
+        <button class="btn btn-danger" onclick="logEvent(i18n[currentLang].emergencyStop,'err')"><i class="fas fa-stop"></i> <span data-i18n="stopAll">Stop all</span></button>
       </div>
     </div>
   </div>
 
-  <!-- ROW 2: PHONE APP + WEATHER + ALERTS -->
+  <!-- ===== ROW 2 ===== -->
   <div class="grid-2">
-    <!-- PHONE CONNECTIVITY -->
+    <!-- PHONE -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-mobile-screen-button"></i> Phone app connection</div>
+      <div class="card-header"><i class="fas fa-mobile-screen-button"></i> <span data-i18n="phoneConnection">Phone app connection</span></div>
       <div class="phone-mock">
         <div class="phone-screen">
           <div class="app-header">
             <span><i class="fas fa-shield-halved" style="color:#81c784;"></i> KISAAN SHIELD</span>
             <span><i class="fas fa-wifi"></i> 4G</span>
           </div>
-          <div class="phone-app-row"><i class="fas fa-droplet"></i> Soil moisture <span class="val">42%</span></div>
-          <div class="phone-app-row"><i class="fas fa-temperature-half"></i> Soil temp <span class="val">26°C</span></div>
-          <div class="phone-app-row"><i class="fas fa-faucet"></i> Valve A <span class="val" style="color:#66bb6a;">OPEN</span></div>
-          <div class="phone-app-row"><i class="fas fa-faucet"></i> Valve B <span class="val" style="color:#8aa88a;">CLOSED</span></div>
-          <div class="phone-app-row"><i class="fas fa-cloud-sun"></i> Weather <span class="val">Clear</span></div>
-          <div class="phone-app-row"><i class="fas fa-bell"></i> Alerts <span class="val" style="color:#ffb74d;">2</span></div>
+          <div class="phone-app-row"><i class="fas fa-droplet"></i> <span data-i18n="soilMoisture">Soil moisture</span> <span class="val">42%</span></div>
+          <div class="phone-app-row"><i class="fas fa-temperature-half"></i> <span data-i18n="soilTemp">Soil temp</span> <span class="val">26°C</span></div>
+          <div class="phone-app-row"><i class="fas fa-faucet"></i> <span data-i18n="valveA">Valve A</span> <span class="val" style="color:#66bb6a;" data-i18n="open">OPEN</span></div>
+          <div class="phone-app-row"><i class="fas fa-faucet"></i> <span data-i18n="valveB">Valve B</span> <span class="val" style="color:#8aa88a;" data-i18n="closed">CLOSED</span></div>
+          <div class="phone-app-row"><i class="fas fa-cloud-sun"></i> <span data-i18n="weather">Weather</span> <span class="val" data-i18n="clear">Clear</span></div>
+          <div class="phone-app-row"><i class="fas fa-bell"></i> <span data-i18n="alerts">Alerts</span> <span class="val" style="color:#ffb74d;">2</span></div>
           <div style="margin-top:0.5rem; font-size:0.65rem; color:#4a6a4a; text-align:center;">
-            <i class="fas fa-circle" style="color:#66bb6a; font-size:0.4rem;"></i> Connected · 12ms
+            <i class="fas fa-circle" style="color:#66bb6a; font-size:0.4rem;"></i> <span data-i18n="connected">Connected · 12ms</span>
           </div>
         </div>
       </div>
       <div class="phone-panel" style="margin-top:0.8rem;">
-        <div class="phone-row"><span><span class="dot green"></span> Device: iPhone 14</span><span>Connected</span></div>
-        <div class="phone-row"><span><span class="dot green"></span> Device: Redmi Note 12</span><span>Connected</span></div>
-        <div class="phone-row"><span><span class="dot yellow"></span> Device: Nokia 3310</span><span>Low battery</span></div>
-        <div class="phone-row"><span><i class="fas fa-cloud-upload-alt"></i> Last sync</span><span>2 min ago</span></div>
+        <div class="phone-row"><span><span class="dot green"></span> <span data-i18n="deviceIPhone">Device: iPhone 14</span></span><span data-i18n="connectedShort">Connected</span></div>
+        <div class="phone-row"><span><span class="dot green"></span> <span data-i18n="deviceRedmi">Device: Redmi Note 12</span></span><span data-i18n="connectedShort">Connected</span></div>
+        <div class="phone-row"><span><span class="dot yellow"></span> <span data-i18n="deviceNokia">Device: Nokia 3310</span></span><span data-i18n="lowBattery">Low battery</span></div>
+        <div class="phone-row"><span><i class="fas fa-cloud-upload-alt"></i> <span data-i18n="lastSync">Last sync</span></span><span data-i18n="twoMinAgo">2 min ago</span></div>
       </div>
       <div class="btn-row">
-        <button class="btn" onclick="logEvent('Phone app pushed latest sensor data','ok')"><i class="fas fa-sync"></i> Sync now</button>
-        <button class="btn btn-outline" onclick="logEvent('SMS alert sent to 3 farmers','info')"><i class="fas fa-sms"></i> Send SMS</button>
+        <button class="btn" onclick="logEvent(i18n[currentLang].syncNowMsg,'ok')"><i class="fas fa-sync"></i> <span data-i18n="syncNow">Sync now</span></button>
+        <button class="btn btn-outline" onclick="logEvent(i18n[currentLang].smsAlertMsg,'info')"><i class="fas fa-sms"></i> <span data-i18n="sendSMS">Send SMS</span></button>
       </div>
     </div>
 
     <!-- WEATHER + ALERTS -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-cloud-sun-rain"></i> Weather & risk alerts</div>
+      <div class="card-header"><i class="fas fa-cloud-sun-rain"></i> <span data-i18n="weatherAlerts">Weather & risk alerts</span></div>
       <div class="weather-strip">
-        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">32°C</div><div class="w-label">Now</div></div>
-        <div class="weather-item"><i class="fas fa-droplet"></i><div class="w-val">58%</div><div class="w-label">Humidity</div></div>
-        <div class="weather-item"><i class="fas fa-wind"></i><div class="w-val">14</div><div class="w-label">km/h</div></div>
-        <div class="weather-item"><i class="fas fa-cloud-rain"></i><div class="w-val">10%</div><div class="w-label">Rain</div></div>
-        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">7.2</div><div class="w-label">UV</div></div>
+        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">32°C</div><div class="w-label" data-i18n="now">Now</div></div>
+        <div class="weather-item"><i class="fas fa-droplet"></i><div class="w-val">58%</div><div class="w-label" data-i18n="humidity">Humidity</div></div>
+        <div class="weather-item"><i class="fas fa-wind"></i><div class="w-val">14</div><div class="w-label" data-i18n="windSpeedShort">km/h</div></div>
+        <div class="weather-item"><i class="fas fa-cloud-rain"></i><div class="w-val">10%</div><div class="w-label" data-i18n="rain">Rain</div></div>
+        <div class="weather-item"><i class="fas fa-sun"></i><div class="w-val">7.2</div><div class="w-label" data-i18n="uv">UV</div></div>
       </div>
       <div style="margin-top:0.8rem;">
-        <div class="alert-item alert-warn"><i class="fas fa-triangle-exclamation"></i> <div><strong>Yellow rust risk</strong> — wheat in your area. High humidity. Inspect leaves.</div></div>
-        <div class="alert-item alert-danger"><i class="fas fa-bug"></i> <div><strong>Whitefly alert</strong> — cotton zone. Consider neem spray.</div></div>
-        <div class="alert-item alert-info"><i class="fas fa-cloud-sun"></i> <div><strong>Weather:</strong> Clear next 24h. No rain expected.</div></div>
-        <div class="alert-item alert-good"><i class="fas fa-check-circle"></i> <div><strong>Irrigation:</strong> Auto-scheduled at 6:00 AM tomorrow.</div></div>
+        <div class="alert-item alert-warn"><i class="fas fa-triangle-exclamation"></i> <div><strong data-i18n="yellowRustAlertTitle">Yellow rust risk</strong> — <span data-i18n="yellowRustAlertDesc">wheat in your area. High humidity. Inspect leaves.</span></div></div>
+        <div class="alert-item alert-danger"><i class="fas fa-bug"></i> <div><strong data-i18n="whiteflyAlertTitle">Whitefly alert</strong> — <span data-i18n="whiteflyAlertDesc">cotton zone. Consider neem spray.</span></div></div>
+        <div class="alert-item alert-info"><i class="fas fa-cloud-sun"></i> <div><strong data-i18n="weatherInfoTitle">Weather:</strong> <span data-i18n="weatherInfoDesc">Clear next 24h. No rain expected.</span></div></div>
+        <div class="alert-item alert-good"><i class="fas fa-check-circle"></i> <div><strong data-i18n="irrigationTitle">Irrigation:</strong> <span data-i18n="irrigationDesc">Auto-scheduled at 6:00 AM tomorrow.</span></div></div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-outline" onclick="logEvent('Pincode updated to 141001 — weather refreshed','info')"><i class="fas fa-map-pin"></i> Update pincode</button>
-        <button class="btn btn-outline" onclick="logEvent('Alert preferences saved','ok')"><i class="fas fa-bell"></i> Alert settings</button>
+        <button class="btn btn-outline" onclick="logEvent(i18n[currentLang].pincodeUpdated,'info')"><i class="fas fa-map-pin"></i> <span data-i18n="updatePincode">Update pincode</span></button>
+        <button class="btn btn-outline" onclick="logEvent(i18n[currentLang].alertPrefSaved,'ok')"><i class="fas fa-bell"></i> <span data-i18n="alertSettings">Alert settings</span></button>
       </div>
     </div>
   </div>
 
-  <!-- ROW 3: DISEASE DATABASE + TRADITIONAL + ACTIVITY -->
+  <!-- ===== ROW 3 ===== -->
   <div class="grid">
-    <!-- DISEASE DATABASE -->
+    <!-- DISEASES -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-leaf"></i> Crop disease watch</div>
-      <div class="disease-row"><span>🌾 Wheat — Yellow rust</span><span class="disease-tag tag-high">High</span></div>
-      <div class="disease-row"><span>🌾 Wheat — Loose smut</span><span class="disease-tag tag-med">Medium</span></div>
-      <div class="disease-row"><span>🍚 Rice — Blast</span><span class="disease-tag tag-high">High</span></div>
-      <div class="disease-row"><span>🍚 Rice — Bacterial blight</span><span class="disease-tag tag-med">Medium</span></div>
-      <div class="disease-row"><span>🌿 Cotton — Leaf curl</span><span class="disease-tag tag-high">High</span></div>
-      <div class="disease-row"><span>🌿 Cotton — Wilt</span><span class="disease-tag tag-low">Low</span></div>
+      <div class="card-header"><i class="fas fa-leaf"></i> <span data-i18n="cropDiseaseWatch">Crop disease watch</span></div>
+      <div class="disease-row"><span>🌾 Wheat — <span data-i18n="yellowRust">Yellow rust</span></span><span class="disease-tag tag-high" data-i18n="high">High</span></div>
+      <div class="disease-row"><span>🌾 Wheat — <span data-i18n="looseSmut">Loose smut</span></span><span class="disease-tag tag-med" data-i18n="medium">Medium</span></div>
+      <div class="disease-row"><span>🍚 Rice — <span data-i18n="blast">Blast</span></span><span class="disease-tag tag-high" data-i18n="high">High</span></div>
+      <div class="disease-row"><span>🍚 Rice — <span data-i18n="bacterialBlight">Bacterial blight</span></span><span class="disease-tag tag-med" data-i18n="medium">Medium</span></div>
+      <div class="disease-row"><span>🌿 Cotton — <span data-i18n="leafCurl">Leaf curl</span></span><span class="disease-tag tag-high" data-i18n="high">High</span></div>
+      <div class="disease-row"><span>🌿 Cotton — <span data-i18n="wilt">Wilt</span></span><span class="disease-tag tag-low" data-i18n="low">Low</span></div>
       <div style="margin-top:0.6rem; font-size:0.75rem; color:#8aa88a;">
-        <i class="fas fa-camera"></i> FASAL RAKSHAK: upload photo → AI diagnosis
+        <i class="fas fa-camera"></i> <span data-i18n="fasalRakshakHint">FASAL RAKSHAK: upload photo → AI diagnosis</span>
       </div>
       <div class="btn-row">
-        <button class="btn" onclick="logEvent('Photo uploaded for FASAL RAKSHAK analysis','info')"><i class="fas fa-camera"></i> Upload crop photo</button>
+        <button class="btn" onclick="logEvent(i18n[currentLang].photoUploaded,'info')"><i class="fas fa-camera"></i> <span data-i18n="uploadCropPhoto">Upload crop photo</span></button>
       </div>
     </div>
 
-    <!-- TRADITIONAL TECHNIQUES -->
+    <!-- TRADITIONAL -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-hand-sparkles"></i> Traditional techniques</div>
+      <div class="card-header"><i class="fas fa-hand-sparkles"></i> <span data-i18n="traditionalTechniques">Traditional techniques</span></div>
       <div style="font-size:0.85rem; line-height:1.8;">
-        <div><i class="fas fa-rotate" style="color:#81c784;"></i> <strong>Crop rotation</strong> — break disease cycles</div>
-        <div><i class="fas fa-layer-group" style="color:#81c784;"></i> <strong>Mulching</strong> — conserve moisture, suppress weeds</div>
-        <div><i class="fas fa-bug-slash" style="color:#81c784;"></i> <strong>Natural pest control</strong> — neem, companion planting</div>
-        <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong>Mixed cropping</strong> — reduce risk, boost biodiversity</div>
-        <div><i class="fas fa-recycle" style="color:#81c784;"></i> <strong>Compost / vermicompost</strong> — soil health</div>
+        <div><i class="fas fa-rotate" style="color:#81c784;"></i> <strong data-i18n="cropRotation">Crop rotation</strong> — <span data-i18n="cropRotationDesc">break disease cycles</span></div>
+        <div><i class="fas fa-layer-group" style="color:#81c784;"></i> <strong data-i18n="mulching">Mulching</strong> — <span data-i18n="mulchingDesc">conserve moisture, suppress weeds</span></div>
+        <div><i class="fas fa-bug-slash" style="color:#81c784;"></i> <strong data-i18n="naturalPestControl">Natural pest control</strong> — <span data-i18n="naturalPestDesc">neem, companion planting</span></div>
+        <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong data-i18n="mixedCropping">Mixed cropping</strong> — <span data-i18n="mixedCroppingDesc">reduce risk, boost biodiversity</span></div>
+        <div><i class="fas fa-recycle" style="color:#81c784;"></i> <strong data-i18n="compost">Compost / vermicompost</strong> — <span data-i18n="compostDesc">soil health</span></div>
       </div>
       <div style="margin-top:0.8rem; background:#0e1e0e; border-radius:0.8rem; padding:0.7rem; font-size:0.8rem; border:1px solid #2a4a2a;">
-        <i class="fas fa-lightbulb" style="color:#ffd966;"></i> <strong>Research question:</strong> Combine traditional knowledge + modern tech to protect crops from diseases & risks.
+        <i class="fas fa-lightbulb" style="color:#ffd966;"></i> <strong data-i18n="researchQuestionLabel">Research question:</strong> <span data-i18n="researchQuestion">Combine traditional knowledge + modern tech to protect crops from diseases & risks.</span>
       </div>
     </div>
 
-    <!-- ACTIVITY LOG -->
+    <!-- LOG -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-terminal"></i> System activity log</div>
+      <div class="card-header"><i class="fas fa-terminal"></i> <span data-i18n="systemLog">System activity log</span></div>
       <div class="log" id="logContainer">
-        <div><span class="timestamp">[06:00]</span> <span class="ok">✓</span> Auto-irrigation completed — Zone A</div>
-        <div><span class="timestamp">[05:45]</span> <span class="info">ℹ</span> Weather API synced — clear sky</div>
-        <div><span class="timestamp">[05:30]</span> <span class="warn">⚠</span> Yellow rust risk detected for wheat</div>
-        <div><span class="timestamp">[05:15]</span> <span class="ok">✓</span> Phone app connected — iPhone 14</div>
-        <div><span class="timestamp">[05:00]</span> <span class="info">ℹ</span> Sensor readings: 42% moisture, 26°C</div>
-        <div><span class="timestamp">[04:30]</span> <span class="err">✗</span> Valve C — timeout, retrying</div>
-        <div><span class="timestamp">[04:00]</span> <span class="ok">✓</span> System boot — all sensors online</div>
+        <div><span class="timestamp">[06:00]</span> <span class="ok">✓</span> <span data-i18n="logAutoIrrigationDone">Auto-irrigation completed — Zone A</span></div>
+        <div><span class="timestamp">[05:45]</span> <span class="info">ℹ</span> <span data-i18n="logWeatherSynced">Weather API synced — clear sky</span></div>
+        <div><span class="timestamp">[05:30]</span> <span class="warn">⚠</span> <span data-i18n="logYellowRust">Yellow rust risk detected for wheat</span></div>
+        <div><span class="timestamp">[05:15]</span> <span class="ok">✓</span> <span data-i18n="logPhoneConnected">Phone app connected — iPhone 14</span></div>
+        <div><span class="timestamp">[05:00]</span> <span class="info">ℹ</span> <span data-i18n="logSensorReadings">Sensor readings: 42% moisture, 26°C</span></div>
+        <div><span class="timestamp">[04:30]</span> <span class="err">✗</span> <span data-i18n="logValveTimeout">Valve C — timeout, retrying</span></div>
+        <div><span class="timestamp">[04:00]</span> <span class="ok">✓</span> <span data-i18n="logSystemBoot">System boot — all sensors online</span></div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-outline" onclick="clearLog()"><i class="fas fa-trash"></i> Clear log</button>
+        <button class="btn btn-outline" onclick="clearLog()"><i class="fas fa-trash"></i> <span data-i18n="clearLog">Clear log</span></button>
       </div>
     </div>
   </div>
 
-  <!-- ROW 4: PROJECT STRUCTURE + GOVERNMENT + HEALTH -->
+  <!-- ===== ROW 4 ===== -->
   <div class="grid-2">
-    <!-- PROJECT STRUCTURE -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-diagram-project"></i> Project structure</div>
+      <div class="card-header"><i class="fas fa-diagram-project"></i> <span data-i18n="projectStructure">Project structure</span></div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <div style="flex:1; min-width:140px; background:#0e1e0e; border-radius:1rem; padding:0.8rem; border:1px solid #2a4a2a;">
-          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-user"></i> Personal support</div>
-          <div style="font-size:0.78rem; color:#8aa88a;">Arduino sensors · soil moisture · field condition · local alerts</div>
+          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-user"></i> <span data-i18n="personalSupport">Personal support</span></div>
+          <div style="font-size:0.78rem; color:#8aa88a;" data-i18n="personalSupportDesc">Arduino sensors · soil moisture · field condition · local alerts</div>
         </div>
         <div style="flex:1; min-width:140px; background:#0e1e0e; border-radius:1rem; padding:0.8rem; border:1px solid #2a4a2a;">
-          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-users"></i> Community</div>
-          <div style="font-size:0.78rem; color:#8aa88a;">Nearby crops · pincode · sowing date · weather & risk info</div>
+          <div style="color:#ffd966; font-weight:700; font-size:0.85rem; margin-bottom:0.4rem;"><i class="fas fa-users"></i> <span data-i18n="community">Community</span></div>
+          <div style="font-size:0.78rem; color:#8aa88a;" data-i18n="communityDesc">Nearby crops · pincode · sowing date · weather & risk info</div>
         </div>
       </div>
       <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
         <span class="tag"><i class="fas fa-check"></i> KISAAN SHIELD</span>
         <span class="tag"><i class="fas fa-check"></i> KISAAN MITRA</span>
         <span class="tag"><i class="fas fa-check"></i> FASAL RAKSHAK</span>
-        <span class="tag"><i class="fas fa-language"></i> Punjabi + voice</span>
+        <span class="tag"><i class="fas fa-language"></i> <span data-i18n="punjabiVoice">Punjabi + voice</span></span>
       </div>
     </div>
 
-    <!-- GOVERNMENT SCHEMES + HEALTH -->
     <div class="card">
-      <div class="card-header"><i class="fas fa-file-lines"></i> Govt schemes & field health</div>
+      <div class="card-header"><i class="fas fa-file-lines"></i> <span data-i18n="govtSchemesHealth">Govt schemes & field health</span></div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <div style="flex:1; min-width:140px;">
-          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-indian-rupee-sign"></i> Schemes</div>
+          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-indian-rupee-sign"></i> <span data-i18n="schemes">Schemes</span></div>
           <div style="font-size:0.78rem; line-height:1.7;">
-            <div>PM-KISAN · income support</div>
-            <div>Punjab crop insurance</div>
-            <div>Soil Health Card</div>
+            <div data-i18n="pmKisan">PM-KISAN · income support</div>
+            <div data-i18n="punjabInsurance">Punjab crop insurance</div>
+            <div data-i18n="soilHealthCard">Soil Health Card</div>
           </div>
         </div>
         <div style="flex:1; min-width:140px;">
-          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-heart-pulse"></i> Field health</div>
-          <div class="progress-label"><span>Soil quality</span><span>78%</span></div>
+          <div style="font-size:0.8rem; color:#81c784; margin-bottom:0.4rem;"><i class="fas fa-heart-pulse"></i> <span data-i18n="fieldHealth">Field health</span></div>
+          <div class="progress-label"><span data-i18n="soilQuality">Soil quality</span><span>78%</span></div>
           <div class="progress-bar"><div class="progress-fill fill-green" style="width:78%"></div></div>
-          <div class="progress-label" style="margin-top:0.3rem;"><span>Crop health</span><span>65%</span></div>
+          <div class="progress-label" style="margin-top:0.3rem;"><span data-i18n="cropHealth">Crop health</span><span>65%</span></div>
           <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:65%"></div></div>
-          <div class="progress-label" style="margin-top:0.3rem;"><span>Water efficiency</span><span>82%</span></div>
+          <div class="progress-label" style="margin-top:0.3rem;"><span data-i18n="waterEfficiency">Water efficiency</span><span>82%</span></div>
           <div class="progress-bar"><div class="progress-fill fill-blue" style="width:82%"></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ===== FOOTER ===== -->
   <div class="footer">
-    <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong>KISAAN SHIELD</strong> · Science exhibition · smart farming control system</div>
-    <div><i class="fas fa-database"></i> Sources: PAU · ICAR · <span class="tag">research in progress</span></div>
+    <div><i class="fas fa-seedling" style="color:#81c784;"></i> <strong>KISAAN SHIELD</strong> · <span data-i18n="footerTagline">Science exhibition · smart farming control system</span></div>
+    <div><i class="fas fa-database"></i> <span data-i18n="sources">Sources: PAU · ICAR ·</span> <span class="tag" data-i18n="researchInProgress">research in progress</span></div>
   </div>
 
 </div>
 
 <script>
-  // Live clock
+  /* ============================================================
+     LANGUAGE SYSTEM
+     ============================================================ */
+  let currentLang = 'en';
+
+  const i18n = {
+    en: {
+      sysOnline: "SYSTEM ONLINE", sensors: "sensors",
+      liveSensors: "Live field sensors", soilMoisture: "Soil Moisture",
+      soilTemp: "Soil Temp", windSpeed: "Wind Speed", soilPH: "Soil pH",
+      sunlight: "Sunlight", diseaseRisk: "Disease Risk", high: "High",
+      medium: "Medium", low: "Low", moisture: "Moisture", battery: "Battery",
+      fieldInfo: "Field: Ludhiana, Punjab · Node: KS-04 · Signal: -62 dBm",
+      valveControl: "Smart valve control", zoneA: "Zone A", zoneB: "Zone B",
+      zoneC: "Zone C", dripLine: "Drip Line", pesticide: "Pesticide",
+      ventilation: "Ventilation", open: "OPEN", closed: "CLOSED", off: "OFF",
+      autoIrrigation: "Auto-irrigation (AI mode)", rainOverride: "Rain override",
+      autoPesticide: "Auto pesticide spray", runAll: "Run all", stopAll: "Stop all",
+      phoneConnection: "Phone app connection", valveA: "Valve A", valveB: "Valve B",
+      weather: "Weather", clear: "Clear", alerts: "Alerts", connected: "Connected · 12ms",
+      deviceIPhone: "Device: iPhone 14", deviceRedmi: "Device: Redmi Note 12",
+      deviceNokia: "Device: Nokia 3310", lowBattery: "Low battery",
+      lastSync: "Last sync", twoMinAgo: "2 min ago", connectedShort: "Connected",
+      syncNow: "Sync now", sendSMS: "Send SMS",
+      weatherAlerts: "Weather & risk alerts", now: "Now", humidity: "Humidity",
+      windSpeedShort: "km/h", rain: "Rain", uv: "UV",
+      yellowRustAlertTitle: "Yellow rust risk",
+      yellowRustAlertDesc: "wheat in your area. High humidity. Inspect leaves.",
+      whiteflyAlertTitle: "Whitefly alert",
+      whiteflyAlertDesc: "cotton zone. Consider neem spray.",
+      weatherInfoTitle: "Weather:",
+      weatherInfoDesc: "Clear next 24h. No rain expected.",
+      irrigationTitle: "Irrigation:",
+      irrigationDesc: "Auto-scheduled at 6:00 AM tomorrow.",
+      updatePincode: "Update pincode", alertSettings: "Alert settings",
+      cropDiseaseWatch: "Crop disease watch", yellowRust: "Yellow rust",
+      looseSmut: "Loose smut", blast: "Blast", bacterialBlight: "Bacterial blight",
+      leafCurl: "Leaf curl", wilt: "Wilt",
+      fasalRakshakHint: "FASAL RAKSHAK: upload photo → AI diagnosis",
+      uploadCropPhoto: "Upload crop photo",
+      traditionalTechniques: "Traditional techniques",
+      cropRotation: "Crop rotation", cropRotationDesc: "break disease cycles",
+      mulching: "Mulching", mulchingDesc: "conserve moisture, suppress weeds",
+      naturalPestControl: "Natural pest control",
+      naturalPestDesc: "neem, companion planting",
+      mixedCropping: "Mixed cropping", mixedCroppingDesc: "reduce risk, boost biodiversity",
+      compost: "Compost / vermicompost", compostDesc: "soil health",
+      researchQuestionLabel: "Research question:",
+      researchQuestion: "Combine traditional knowledge + modern tech to protect crops from diseases & risks.",
+      systemLog: "System activity log",
+      logAutoIrrigationDone: "Auto-irrigation completed — Zone A",
+      logWeatherSynced: "Weather API synced — clear sky",
+      logYellowRust: "Yellow rust risk detected for wheat",
+      logPhoneConnected: "Phone app connected — iPhone 14",
+      logSensorReadings: "Sensor readings: 42% moisture, 26°C",
+      logValveTimeout: "Valve C — timeout, retrying",
+      logSystemBoot: "System boot — all sensors online",
+      clearLog: "Clear log",
+      projectStructure: "Project structure", personalSupport: "Personal support",
+      personalSupportDesc: "Arduino sensors · soil moisture · field condition · local alerts",
+      community: "Community",
+      communityDesc: "Nearby crops · pincode · sowing date · weather & risk info",
+      punjabiVoice: "Punjabi + voice", govtSchemesHealth: "Govt schemes & field health",
+      schemes: "Schemes", pmKisan: "PM-KISAN · income support",
+      punjabInsurance: "Punjab crop insurance", soilHealthCard: "Soil Health Card",
+      fieldHealth: "Field health", soilQuality: "Soil quality",
+      cropHealth: "Crop health", waterEfficiency: "Water efficiency",
+      footerTagline: "Science exhibition · smart farming control system",
+      sources: "Sources: PAU · ICAR ·", researchInProgress: "research in progress",
+      manualIrrigation: "Manual irrigation triggered for all zones",
+      emergencyStop: "Emergency stop — all valves closed",
+      syncNowMsg: "Phone app pushed latest sensor data",
+      smsAlertMsg: "SMS alert sent to 3 farmers",
+      pincodeUpdated: "Pincode updated to 141001 — weather refreshed",
+      alertPrefSaved: "Alert preferences saved",
+      photoUploaded: "Photo uploaded for FASAL RAKSHAK analysis",
+      valveOpened: "Valve {label} OPENED", valveClosed: "Valve {label} CLOSED",
+      logCleared: "Log cleared", searchPlaceholder: "Search sensors, valves, diseases, alerts…",
+      langLabel: "English"
+    },
+    hi: {
+      sysOnline: "सिस्टम ऑनलाइन", sensors: "सेंसर",
+      liveSensors: "लाइव फील्ड सेंसर", soilMoisture: "मिट्टी की नमी",
+      soilTemp: "मिट्टी का तापमान", windSpeed: "हवा की गति", soilPH: "मिट्टी का पीएच",
+      sunlight: "धूप", diseaseRisk: "रोग का खतरा", high: "उच्च",
+      medium: "मध्यम", low: "कम", moisture: "नमी", battery: "बैटरी",
+      fieldInfo: "खेत: लुधियाना, पंजाब · नोड: KS-04 · सिग्नल: -62 dBm",
+      valveControl: "स्मार्ट वाल्व नियंत्रण", zoneA: "ज़ोन A", zoneB: "ज़ोन B",
+      zoneC: "ज़ोन C", dripLine: "ड्रिप लाइन", pesticide: "कीटनाशक",
+      ventilation: "वेंटिलेशन", open: "खुला", closed: "बंद", off: "बंद",
+      autoIrrigation: "ऑटो-सिंचाई (AI मोड)", rainOverride: "बारिश ओवरराइड",
+      autoPesticide: "ऑटो कीटनाशक छिड़काव", runAll: "सभी चलाएं", stopAll: "सभी रोकें",
+      phoneConnection: "फोन ऐप कनेक्शन", valveA: "वाल्व A", valveB: "वाल्व B",
+      weather: "मौसम", clear: "साफ", alerts: "अलर्ट", connected: "कनेक्टेड · 12ms",
+      deviceIPhone: "डिवाइस: iPhone 14", deviceRedmi: "डिवाइस: Redmi Note 12",
+      deviceNokia: "डिवाइस: Nokia 3310", lowBattery: "कम बैटरी",
+      lastSync: "अंतिम सिंक", twoMinAgo: "2 मिनट पहले", connectedShort: "कनेक्टेड",
+      syncNow: "अभी सिंक करें", sendSMS: "SMS भेजें",
+      weatherAlerts: "मौसम और जोखिम अलर्ट", now: "अभी", humidity: "नमी",
+      windSpeedShort: "किमी/घंटा", rain: "बारिश", uv: "UV",
+      yellowRustAlertTitle: "पीला रतुआ जोखिम",
+      yellowRustAlertDesc: "आपके क्षेत्र में गेहूं। उच्च नमी। पत्तियों की जांच करें।",
+      whiteflyAlertTitle: "सफेद मक्खी अलर्ट",
+      whiteflyAlertDesc: "कपास क्षेत्र। नीम स्प्रे पर विचार करें।",
+      weatherInfoTitle: "मौसम:",
+      weatherInfoDesc: "अगले 24 घंटे साफ। बारिश की संभावना नहीं।",
+      irrigationTitle: "सिंचाई:",
+      irrigationDesc: "कल सुबह 6:00 बजे ऑटो-निर्धारित।",
+      updatePincode: "पिनकोड अपडेट करें", alertSettings: "अलर्ट सेटिंग्स",
+      cropDiseaseWatch: "फसल रोग निगरानी", yellowRust: "पीला रतुआ",
+      looseSmut: "ढीली कंडी", blast: "ब्लास्ट", bacterialBlight: "जीवाणु झुलसा",
+      leafCurl: "पत्ती मरोड़", wilt: "मुरझान",
+      fasalRakshakHint: "फसल रक्षक: फोटो अपलोड करें → AI निदान",
+      uploadCropPhoto: "फसल फोटो अपलोड करें",
+      traditionalTechniques: "पारंपरिक तकनीकें",
+      cropRotation: "फसल चक्र", cropRotationDesc: "रोग चक्र तोड़ें",
+      mulching: "मल्चिंग", mulchingDesc: "नमी बचाएं, खरपतवार दबाएं",
+      naturalPestControl: "प्राकृतिक कीट नियंत्रण",
+      naturalPestDesc: "नीम, साथी रोपण",
+      mixedCropping: "मिश्रित फसल", mixedCroppingDesc: "जोखिम कम करें, जैव विविधता बढ़ाएं",
+      compost: "खाद / वर्मीकम्पोस्ट", compostDesc: "मिट्टी स्वास्थ्य",
+      researchQuestionLabel: "शोध प्रश्न:",
+      researchQuestion: "पारंपरिक ज्ञान + आधुनिक तकनीक को मिलाकर फसलों को रोगों और जोखिमों से बचाएं।",
+      systemLog: "सिस्टम गतिविधि लॉग",
+      logAutoIrrigationDone: "ऑटो-सिंचाई पूर्ण — ज़ोन A",
+      logWeatherSynced: "मौसम API सिंक — साफ आसमान",
+      logYellowRust: "गेहूं के लिए पीला रतुआ जोखिम पाया गया",
+      logPhoneConnected: "फोन ऐप कनेक्टेड — iPhone 14",
+      logSensorReadings: "सेंसर रीडिंग: 42% नमी, 26°C",
+      logValveTimeout: "वाल्व C — टाइमआउट, पुनः प्रयास",
+      logSystemBoot: "सिस्टम बूट — सभी सेंसर ऑनलाइन",
+      clearLog: "लॉग साफ करें",
+      projectStructure: "परियोजना संरचना", personalSupport: "व्यक्तिगत सहायता",
+      personalSupportDesc: "Arduino सेंसर · मिट्टी नमी · खेत की स्थिति · स्थानीय अलर्ट",
+      community: "समुदाय",
+      communityDesc: "आसपास की फसलें · पिनकोड · बुवाई तिथि · मौसम और जोखिम जानकारी",
+      punjabiVoice: "पंजाबी + आवाज़", govtSchemesHealth: "सरकारी योजनाएं और खेत स्वास्थ्य",
+      schemes: "योजनाएं", pmKisan: "पीएम-किसान · आय सहायता",
+      punjabInsurance: "पंजाब फसल बीमा", soilHealthCard: "मृदा स्वास्थ्य कार्ड",
+      fieldHealth: "खेत स्वास्थ्य", soilQuality: "मिट्टी गुणवत्ता",
+      cropHealth: "फसल स्वास्थ्य", waterEfficiency: "जल दक्षता",
+      footerTagline: "विज्ञान प्रदर्शनी · स्मार्ट खेती नियंत्रण प्रणाली",
+      sources: "स्रोत: PAU · ICAR ·", researchInProgress: "शोध जारी है",
+      manualIrrigation: "सभी ज़ोन के लिए मैनुअल सिंचाई शुरू",
+      emergencyStop: "आपातकालीन स्टॉप — सभी वाल्व बंद",
+      syncNowMsg: "फोन ऐप ने नवीनतम सेंसर डेटा भेजा",
+      smsAlertMsg: "3 किसानों को SMS अलर्ट भेजा गया",
+      pincodeUpdated: "पिनकोड 141001 पर अपडेट — मौसम ताज़ा",
+      alertPrefSaved: "अलर्ट प्राथमिकताएं सहेजी गईं",
+      photoUploaded: "फसल रक्षक विश्लेषण के लिए फोटो अपलोड",
+      valveOpened: "वाल्व {label} खोला गया", valveClosed: "वाल्व {label} बंद किया गया",
+      logCleared: "लॉग साफ किया गया", searchPlaceholder: "सेंसर, वाल्व, रोग, अलर्ट खोजें…",
+      langLabel: "हिन्दी"
+    },
+    pa: {
+      sysOnline: "ਸਿਸਟਮ ਆਨਲਾਈਨ", sensors: "ਸੈਂਸਰ",
+      liveSensors: "ਲਾਈਵ ਫੀਲਡ ਸੈਂਸਰ", soilMoisture: "ਮਿੱਟੀ ਦੀ ਨਮੀ",
+      soilTemp: "ਮਿੱਟੀ ਦਾ ਤਾਪਮਾਨ", windSpeed: "ਹਵਾ ਦੀ ਗਤੀ", soilPH: "ਮਿੱਟੀ ਦਾ pH",
+      sunlight: "ਧੁੱਪ", diseaseRisk: "ਬਿਮਾਰੀ ਦਾ ਖਤਰਾ", high: "ਉੱਚ",
+      medium: "ਦਰਮਿਆਨਾ", low: "ਘੱਟ", moisture: "ਨਮੀ", battery: "ਬੈਟਰੀ",
+      fieldInfo: "ਖੇਤ: ਲੁਧਿਆਣਾ, ਪੰਜਾਬ · ਨੋਡ: KS-04 · ਸਿਗਨਲ: -62 dBm",
+      valveControl: "ਸਮਾਰਟ ਵਾਲਵ ਕੰਟਰੋਲ", zoneA: "ਜ਼ੋਨ A", zoneB: "ਜ਼ੋਨ B",
+      zoneC: "ਜ਼ੋਨ C", dripLine: "ਡ੍ਰਿਪ ਲਾਈਨ", pesticide: "ਕੀਟਨਾਸ਼ਕ",
+      ventilation: "ਵੈਂਟੀਲੇਸ਼ਨ", open: "ਖੁੱਲ੍ਹਾ", closed: "ਬੰਦ", off: "ਬੰਦ",
+      autoIrrigation: "ਆਟੋ-ਸਿੰਚਾਈ (AI ਮੋਡ)", rainOverride: "ਮੀਂਹ ਓਵਰਰਾਈਡ",
+      autoPesticide: "ਆਟੋ ਕੀਟਨਾਸ਼ਕ ਛਿੜਕਾਅ", runAll: "ਸਾਰੇ ਚਲਾਓ", stopAll: "ਸਾਰੇ ਰੋਕੋ",
+      phoneConnection: "ਫੋਨ ਐਪ ਕਨੈਕਸ਼ਨ", valveA: "ਵਾਲਵ A", valveB: "ਵਾਲਵ B",
+      weather: "ਮੌਸਮ", clear: "ਸਾਫ਼", alerts: "ਅਲਰਟ", connected: "ਕਨੈਕਟਡ · 12ms",
+      deviceIPhone: "ਡਿਵਾਈਸ: iPhone 14", deviceRedmi: "ਡਿਵਾਈਸ: Redmi Note 12",
+      deviceNokia: "ਡਿਵਾਈਸ: Nokia 3310", lowBattery: "ਘੱਟ ਬੈਟਰੀ",
+      lastSync: "ਆਖਰੀ ਸਿੰਕ", twoMinAgo: "2 ਮਿੰਟ ਪਹਿਲਾਂ", connectedShort: "ਕਨੈਕਟਡ",
+      syncNow: "ਹੁਣ ਸਿੰਕ ਕਰੋ", sendSMS: "SMS ਭੇਜੋ",
+      weatherAlerts: "ਮੌਸਮ ਅਤੇ ਜੋਖਮ ਅਲਰਟ", now: "ਹੁਣ", humidity: "ਨਮੀ",
+      windSpeedShort: "ਕਿਮੀ/ਘੰਟਾ", rain: "ਮੀਂਹ", uv: "UV",
+      yellowRustAlertTitle: "ਪੀਲਾ ਰਤੂਆ ਜੋਖਮ",
+      yellowRustAlertDesc: "ਤੁਹਾਡੇ ਖੇਤਰ ਵਿੱਚ ਕਣਕ। ਉੱਚ ਨਮੀ। ਪੱਤਿਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
+      whiteflyAlertTitle: "ਸਫ਼ੈਦ ਮੱਖੀ ਅਲਰਟ",
+      whiteflyAlertDesc: "ਨਰਮਾ ਖੇਤਰ। ਨਿੰਮ ਸਪਰੇਅ ਬਾਰੇ ਸੋਚੋ।",
+      weatherInfoTitle: "ਮੌਸਮ:",
+      weatherInfoDesc: "ਅਗਲੇ 24 ਘੰਟੇ ਸਾਫ਼। ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ਨਹੀਂ।",
+      irrigationTitle: "ਸਿੰਚਾਈ:",
+      irrigationDesc: "ਕੱਲ੍ਹ ਸਵੇਰੇ 6:00 ਵਜੇ ਆਟੋ-ਸ਼ਡਿਊਲ।",
+      updatePincode: "ਪਿੰਨਕੋਡ ਅਪਡੇਟ ਕਰੋ", alertSettings: "ਅਲਰਟ ਸੈਟਿੰਗਾਂ",
+      cropDiseaseWatch: "ਫ਼ਸਲ ਬਿਮਾਰੀ ਨਿਗਰਾਨੀ", yellowRust: "ਪੀਲਾ ਰਤੂਆ",
+      looseSmut: "ਢਿੱਲੀ ਕਾਂਡ", blast: "ਬਲਾਸਟ", bacterialBlight: "ਬੈਕਟੀਰੀਅਲ ਝੁਲਸ",
+      leafCurl: "ਪੱਤੀ ਮਰੋੜ", wilt: "ਮੁਰਝਾਉ",
+      fasalRakshakHint: "ਫ਼ਸਲ ਰਾਖਕ: ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ → AI ਨਿਦਾਨ",
+      uploadCropPhoto: "ਫ਼ਸਲ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ",
+      traditionalTechniques: "ਰਵਾਇਤੀ ਤਕਨੀਕਾਂ",
+      cropRotation: "ਫ਼ਸਲ ਚੱਕਰ", cropRotationDesc: "ਬਿਮਾਰੀ ਚੱਕਰ ਤੋੜੋ",
+      mulching: "ਮਲਚਿੰਗ", mulchingDesc: "ਨਮੀ ਬਚਾਓ, ਨਦੀਨ ਦਬਾਓ",
+      naturalPestControl: "ਕੁਦਰਤੀ ਕੀਟ ਨਿਯੰਤਰਣ",
+      naturalPestDesc: "ਨਿੰਮ, ਸਾਥੀ ਰੋਪਣ",
+      mixedCropping: "ਮਿਸ਼ਰਤ ਫ਼ਸਲ", mixedCroppingDesc: "ਜੋਖਮ ਘਟਾਓ, ਜੈਵ ਵਿਭਿੰਨਤਾ ਵਧਾਓ",
+      compost: "ਖਾਦ / ਵਰਮੀਕੰਪੋਸਟ", compostDesc: "ਮਿੱਟੀ ਸਿਹਤ",
+      researchQuestionLabel: "ਖੋਜ ਸਵਾਲ:",
+      researchQuestion: "ਰਵਾਇਤੀ ਗਿਆਨ + ਆਧੁਨਿਕ ਤਕਨੀਕ ਨੂੰ ਮਿਲਾ ਕੇ ਫ਼ਸਲਾਂ ਨੂੰ ਬਿਮਾਰੀਆਂ ਅਤੇ ਜੋਖਮਾਂ ਤੋਂ ਬਚਾਓ।",
+      systemLog: "ਸਿਸਟਮ ਗਤੀਵਿਧੀ ਲੌਗ",
+      logAutoIrrigationDone: "ਆਟੋ-ਸਿੰਚਾਈ ਪੂਰੀ — ਜ਼ੋਨ A",
+      logWeatherSynced: "ਮੌਸਮ API ਸਿੰਕ — ਸਾਫ਼ ਅਸਮਾਨ",
+      logYellowRust: "ਕਣਕ ਲਈ ਪੀਲਾ ਰਤੂਆ ਜੋਖਮ ਲੱਭਿਆ",
+      logPhoneConnected: "ਫੋਨ ਐਪ ਕਨੈਕਟਡ — iPhone 14",
+      logSensorReadings: "ਸੈਂਸਰ ਰੀਡਿੰਗ: 42% ਨਮੀ, 26°C",
+      logValveTimeout: "ਵਾਲਵ C — ਟਾਈਮਆਊਟ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼",
+      logSystemBoot: "ਸਿਸਟਮ ਬੂਟ — ਸਾਰੇ ਸੈਂਸਰ ਆਨਲਾਈਨ",
+      clearLog: "ਲੌਗ ਸਾਫ਼ ਕਰੋ",
+      projectStructure: "ਪ੍ਰੋਜੈਕਟ ਢਾਂਚਾ", personalSupport: "ਨਿੱਜੀ ਸਹਾਇਤਾ",
+      personalSupportDesc: "Arduino ਸੈਂਸਰ · ਮਿੱਟੀ ਨਮੀ · ਖੇਤ ਦੀ ਸਥਿਤੀ · ਸਥਾਨਕ ਅਲਰਟ",
+      community: "ਭਾਈਚਾਰਾ",
+      communityDesc: "ਨੇੜਲੀਆਂ ਫ਼ਸਲਾਂ · ਪਿੰਨਕੋਡ · ਬੀਜਣ ਦੀ ਤਾਰੀਖ · ਮੌਸਮ ਅਤੇ ਜੋਖਮ ਜਾਣਕਾਰੀ",
+      punjabiVoice: "ਪੰਜਾਬੀ + ਆਵਾਜ਼", govtSchemesHealth: "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਅਤੇ ਖੇਤ ਸਿਹਤ",
+      schemes: "ਯੋਜਨਾਵਾਂ", pmKisan: "ਪੀਐਮ-ਕਿਸਾਨ · ਆਮਦਨ ਸਹਾਇਤਾ",
+      punjabInsurance: "ਪੰਜਾਬ ਫ਼ਸਲ ਬੀਮਾ", soilHealthCard: "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ",
+      fieldHealth: "ਖੇਤ ਸਿਹਤ", soilQuality: "ਮਿੱਟੀ ਗੁਣਵੱਤਾ",
+      cropHealth: "ਫ਼ਸਲ ਸਿਹਤ", waterEfficiency: "ਪਾਣੀ ਕੁਸ਼ਲਤਾ",
+      footerTagline: "ਵਿਗਿਆਨ ਪ੍ਰਦਰਸ਼ਨੀ · ਸਮਾਰਟ ਖੇਤੀ ਕੰਟਰੋਲ ਸਿਸਟਮ",
+      sources: "ਸਰੋਤ: PAU · ICAR ·", researchInProgress: "ਖੋਜ ਜਾਰੀ",
+      manualIrrigation: "ਸਾਰੇ ਜ਼ੋਨਾਂ ਲਈ ਮੈਨੁਅਲ ਸਿੰਚਾਈ ਸ਼ੁਰੂ",
+      emergencyStop: "ਐਮਰਜੈਂਸੀ ਸਟਾਪ — ਸਾਰੇ ਵਾਲਵ ਬੰਦ",
+      syncNowMsg: "ਫੋਨ ਐਪ ਨੇ ਨਵੀਨਤਮ ਸੈਂਸਰ ਡੇਟਾ ਭੇਜਿਆ",
+      smsAlertMsg: "3 ਕਿਸਾਨਾਂ ਨੂੰ SMS ਅਲਰਟ ਭੇਜਿਆ",
+      pincodeUpdated: "ਪਿੰਨਕੋਡ 141001 ਅਪਡੇਟ — ਮੌਸਮ ਤਾਜ਼ਾ",
+      alertPrefSaved: "ਅਲਰਟ ਤਰਜੀਹਾਂ ਸੰਭਾਲੀਆਂ",
+      photoUploaded: "ਫ਼ਸਲ ਰਾਖਕ ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ ਫੋਟੋ ਅਪਲੋਡ",
+      valveOpened: "ਵਾਲਵ {label} ਖੋਲ੍ਹਿਆ", valveClosed: "ਵਾਲਵ {label} ਬੰਦ ਕੀਤਾ",
+      logCleared: "ਲੌਗ ਸਾਫ਼ ਕੀਤਾ", searchPlaceholder: "ਸੈਂਸਰ, ਵਾਲਵ, ਬਿਮਾਰੀਆਂ, ਅਲਰਟ ਖੋਜੋ…",
+      langLabel: "ਪੰਜਾਬੀ"
+    },
+    ru: {
+      sysOnline: "СИСТЕМА ОНЛАЙН", sensors: "датчиков",
+      liveSensors: "Датчики поля", soilMoisture: "Влажность почвы",
+      soilTemp: "Темп. почвы", windSpeed: "Скорость ветра", soilPH: "pH почвы",
+      sunlight: "Солнечный свет", diseaseRisk: "Риск болезней", high: "Высокий",
+      medium: "Средний", low: "Низкий", moisture: "Влажность", battery: "Батарея",
+      fieldInfo: "Поле: Лудхиана, Пенджаб · Узел: KS-04 · Сигнал: -62 dBm",
+      valveControl: "Умное управление клапанами", zoneA: "Зона A", zoneB: "Зона B",
+      zoneC: "Зона C", dripLine: "Капельная линия", pesticide: "Пестицид",
+      ventilation: "Вентиляция", open: "ОТКРЫТ", closed: "ЗАКРЫТ", off: "ВЫКЛ",
+      autoIrrigation: "Авто-полив (ИИ)", rainOverride: "Отмена при дожде",
+      autoPesticide: "Авто-опрыскивание", runAll: "Запустить все", stopAll: "Остановить все",
+      phoneConnection: "Подключение телефона", valveA: "Клапан A", valveB: "Клапан B",
+      weather: "Погода", clear: "Ясно", alerts: "Оповещения", connected: "Подключено · 12мс",
+      deviceIPhone: "Устройство: iPhone 14", deviceRedmi: "Устройство: Redmi Note 12",
+      deviceNokia: "Устройство: Nokia 3310", lowBattery: "Низкий заряд",
+      lastSync: "Последняя синхр.", twoMinAgo: "2 мин назад", connectedShort: "Подключено",
+      syncNow: "Синхронизировать", sendSMS: "Отправить SMS",
+      weatherAlerts: "Погода и оповещения", now: "Сейчас", humidity: "Влажность",
+      windSpeedShort: "км/ч", rain: "Дождь", uv: "УФ",
+      yellowRustAlertTitle: "Риск жёлтой ржавчины",
+      yellowRustAlertDesc: "пшеница в вашем районе. Высокая влажность. Проверьте листья.",
+      whiteflyAlertTitle: "Оповещение о белокрылке",
+      whiteflyAlertDesc: "хлопковая зона. Рассмотрите обработку нимом.",
+      weatherInfoTitle: "Погода:",
+      weatherInfoDesc: "Ясно следующие 24ч. Дождя не ожидается.",
+      irrigationTitle: "Полив:",
+      irrigationDesc: "Авто-запуск завтра в 6:00.",
+      updatePincode: "Обновить индекс", alertSettings: "Настройки оповещений",
+      cropDiseaseWatch: "Мониторинг болезней", yellowRust: "Жёлтая ржавчина",
+      looseSmut: "Пыльная головня", blast: "Пирикуляриоз", bacterialBlight: "Бактериальный ожог",
+      leafCurl: "Курчавость листьев", wilt: "Увядание",
+      fasalRakshakHint: "FASAL RAKSHAK: загрузите фото → ИИ-диагностика",
+      uploadCropPhoto: "Загрузить фото урожая",
+      traditionalTechniques: "Традиционные методы",
+      cropRotation: "Севооборот", cropRotationDesc: "разрывает циклы болезней",
+      mulching: "Мульчирование", mulchingDesc: "сохраняет влагу, подавляет сорняки",
+      naturalPestControl: "Естественный контроль вредителей",
+      naturalPestDesc: "ним, совместная посадка",
+      mixedCropping: "Смешанные посевы", mixedCroppingDesc: "снижает риск, повышает биоразнообразие",
+      compost: "Компост / вермикомпост", compostDesc: "здоровье почвы",
+      researchQuestionLabel: "Вопрос исследования:",
+      researchQuestion: "Объединить традиционные знания + современные технологии для защиты урожая от болезней и рисков.",
+      systemLog: "Журнал системы",
+      logAutoIrrigationDone: "Авто-полив завершён — Зона A",
+      logWeatherSynced: "Погодный API синхронизирован — ясно",
+      logYellowRust: "Обнаружен риск жёлтой ржавчины для пшеницы",
+      logPhoneConnected: "Телефон подключён — iPhone 14",
+      logSensorReadings: "Показания датчиков: 42% влажность, 26°C",
+      logValveTimeout: "Клапан C — тайм-аут, повтор",
+      logSystemBoot: "Загрузка системы — все датчики онлайн",
+      clearLog: "Очистить журнал",
+      projectStructure: "Структура проекта", personalSupport: "Личная поддержка",
+      personalSupportDesc: "Датчики Arduino · влажность · состояние поля · оповещения",
+      community: "Сообщество",
+      communityDesc: "Ближайшие культуры · индекс · дата посева · погода и риски",
+      punjabiVoice: "Пенджаби + голос", govtSchemesHealth: "Госсхемы и здоровье поля",
+      schemes: "Схемы", pmKisan: "PM-KISAN · поддержка дохода",
+      punjabInsurance: "Страхование урожая Пенджаба", soilHealthCard: "Карта здоровья почвы",
+      fieldHealth: "Здоровье поля", soilQuality: "Качество почвы",
+      cropHealth: "Здоровье урожая", waterEfficiency: "Эффективность воды",
+      footerTagline: "Научная выставка · умная система управления фермой",
+      sources: "Источники: PAU · ICAR ·", researchInProgress: "исследование идёт",
+      manualIrrigation: "Ручной полив запущен для всех зон",
+      emergencyStop: "Аварийная остановка — все клапаны закрыты",
+      syncNowMsg: "Приложение отправило данные датчиков",
+      smsAlertMsg: "SMS-оповещение отправлено 3 фермерам",
+      pincodeUpdated: "Индекс обновлён на 141001 — погода обновлена",
+      alertPrefSaved: "Настройки оповещений сохранены",
+      photoUploaded: "Фото загружено для анализа FASAL RAKSHAK",
+      valveOpened: "Клапан {label} ОТКРЫТ", valveClosed: "Клапан {label} ЗАКРЫТ",
+      logCleared: "Журнал очищен", searchPlaceholder: "Поиск датчиков, клапанов, болезней…",
+      langLabel: "Русский"
+    }
+    // Add more languages below (bn, mr, gu, ta, te, kn, ml, or, as, ur, sa, kok, mni, ne, sd, ks, doi)
+  };
+
+  // Fallback for missing languages - copy English
+  const allLangs = ['bn','mr','gu','ta','te','kn','ml','or','as','ur','sa','kok','mni','ne','sd','ks','doi'];
+  const langNames = {
+    bn:'বাংলা', mr:'मराठी', gu:'ગુજરાતી', ta:'தமிழ்', te:'తెలుగు',
+    kn:'ಕನ್ನಡ', ml:'മലയാളം', or:'ଓଡ଼ିଆ', as:'অসমীয়া', ur:'اردو',
+    sa:'संस्कृतम्', kok:'कोंकणी', mni:'ꯃꯤꯇꯩ', ne:'नेपाली', sd:'سنڌي',
+    ks:'کٲشُر', doi:'डोगरी'
+  };
+  allLangs.forEach(l => {
+    if (!i18n[l]) i18n[l] = Object.assign({}, i18n.en, { langLabel: langNames[l] || l });
+  });
+
+  /* Apply translations */
+  function translatePage() {
+    const t = i18n[currentLang] || i18n.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) {
+        // Preserve child elements like <strong>
+        if (el.children.length === 0) {
+          el.textContent = t[key];
+        } else {
+          // For elements with mixed content, replace text nodes only
+          el.childNodes.forEach(node => {
+            if (node.nodeType === 3 && node.textContent.trim()) {
+              node.textContent = t[key];
+            }
+          });
+        }
+      }
+    });
+    // Update select options lang label display
+    document.getElementById('currentLangLabel').textContent = t.langLabel || currentLang;
+    // Update search placeholder
+    document.getElementById('searchInput').placeholder = t.searchPlaceholder || "Search…";
+    // Update valve status texts
+    document.querySelectorAll('.valve-btn').forEach(btn => {
+      const status = btn.querySelector('.v-status');
+      if (status) {
+        const isOn = btn.classList.contains('on');
+        status.textContent = isOn ? (t.open || 'OPEN') : (t.closed || 'CLOSED');
+      }
+    });
+    // Refresh log rendering
+    renderLog();
+  }
+
+  function changeLanguage(lang) {
+    currentLang = lang;
+    translatePage();
+    logEvent(`Language changed to ${i18n[lang]?.langLabel || lang}`, 'info');
+  }
+
+  /* ============================================================
+     LOG SYSTEM (with translation-aware rendering)
+     ============================================================ */
+  let logEntries = [
+    { time: '06:00', type: 'ok', key: 'logAutoIrrigationDone' },
+    { time: '05:45', type: 'info', key: 'logWeatherSynced' },
+    { time: '05:30', type: 'warn', key: 'logYellowRust' },
+    { time: '05:15', type: 'ok', key: 'logPhoneConnected' },
+    { time: '05:00', type: 'info', key: 'logSensorReadings' },
+    { time: '04:30', type: 'err', key: 'logValveTimeout' },
+    { time: '04:00', type: 'ok', key: 'logSystemBoot' }
+  ];
+
+  function renderLog() {
+    const log = document.getElementById('logContainer');
+    const t = i18n[currentLang] || i18n.en;
+    const icons = { ok: '✓', warn: '⚠', err: '✗', info: 'ℹ' };
+    const cls = { ok: 'ok', warn: 'warn', err: 'err', info: 'info' };
+    log.innerHTML = logEntries.map(e =>
+      `<div><span class="timestamp">[${e.time}]</span> <span class="${cls[e.type]||'info'}">${icons[e.type]||'ℹ'}</span> ${t[e.key] || e.key}</div>`
+    ).join('');
+  }
+
+  function logEvent(msg, type) {
+    const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    logEntries.unshift({ time, type, key: msg, raw: true });
+    if (logEntries.length > 20) logEntries.pop();
+    // If raw message, render it directly
+    const log = document.getElementById('logContainer');
+    const icons = { ok: '✓', warn: '⚠', err: '✗', info: 'ℹ' };
+    const cls = { ok: 'ok', warn: 'warn', err: 'err', info: 'info' };
+    const div = document.createElement('div');
+    div.innerHTML = `<span class="timestamp">[${time}]</span> <span class="${cls[type]||'info'}">${icons[type]||'ℹ'}</span> ${msg}`;
+    log.insertBefore(div, log.firstChild);
+    while (log.children.length > 20) log.removeChild(log.lastChild);
+  }
+
+  function clearLog() {
+    logEntries = [];
+    document.getElementById('logContainer').innerHTML = '';
+    logEvent(i18n[currentLang].logCleared || 'Log cleared', 'info');
+  }
+
+  /* ============================================================
+     VALVE TOGGLE
+     ============================================================ */
+  function toggleValve(el) {
+    el.classList.toggle('on');
+    const statusEl = el.querySelector('.v-status');
+    const label = el.querySelector('.v-label').textContent;
+    const t = i18n[currentLang] || i18n.en;
+    const isOn = el.classList.contains('on');
+    statusEl.textContent = isOn ? (t.open || 'OPEN') : (t.closed || 'CLOSED');
+    statusEl.style.color = isOn ? '#66bb6a' : '#8aa88a';
+    const msg = isOn
+      ? (t.valveOpened || 'Valve {label} OPENED').replace('{label}', label)
+      : (t.valveClosed || 'Valve {label} CLOSED').replace('{label}', label);
+    logEvent(msg, isOn ? 'ok' : 'info');
+  }
+
+  /* ============================================================
+     SEARCH SYSTEM
+     ============================================================ */
+  let lastSearchTerm = '';
+
+  function performSearch() {
+    const term = document.getElementById('searchInput').value.trim().toLowerCase();
+    const clearBtn = document.getElementById('searchClear');
+    clearBtn.classList.toggle('show', term.length > 0);
+
+    // Remove old highlights
+    document.querySelectorAll('.highlight').forEach(el => {
+      el.classList.remove('highlight');
+    });
+
+    if (term.length < 2) {
+      lastSearchTerm = '';
+      return;
+    }
+    lastSearchTerm = term;
+
+    let matchCount = 0;
+    let firstMatch = null;
+
+    // Walk all text nodes inside the dashboard
+    const walker = document.createTreeWalker(
+      document.querySelector('.dashboard'),
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+
+    const textNodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      // Skip script/style, and empty/whitespace nodes
+      if (node.parentElement && !['SCRIPT','STYLE','OPTION'].includes(node.parentElement.tagName) && node.textContent.trim()) {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach(node => {
+      const parent = node.parentElement;
+      // Reset previous highlights
+      if (parent.querySelector('.highlight')) {
+        parent.innerHTML = parent.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/g, '$1');
+      }
+    });
+
+    // Re-walk after reset
+    const walker2 = document.createTreeWalker(
+      document.querySelector('.dashboard'),
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+    const nodesToHighlight = [];
+    let n;
+    while (n = walker2.nextNode()) {
+      const node = n;
+      if (node.parentElement && !['SCRIPT','STYLE','OPTION','INPUT'].includes(node.parentElement.tagName)) {
+        if (node.textContent.toLowerCase().includes(term)) {
+          nodesToHighlight.push(node);
+        }
+      }
+    }
+
+    nodesToHighlight.forEach(node => {
+      const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      const span = document.createElement('span');
+      span.className = 'highlight';
+      span.innerHTML = node.textContent.replace(regex, '<span class="highlight">$1</span>');
+      node.parentNode.replaceChild(span, node);
+      matchCount++;
+      if (!firstMatch) firstMatch = span;
+    });
+
+    if (firstMatch) {
+      firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchClear').classList.remove('show');
+    document.querySelectorAll('.highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.innerHTML = parent.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/g, '$1');
+    });
+    lastSearchTerm = '';
+  }
+
+  /* ============================================================
+     LIVE CLOCK & SENSOR SIMULATION
+     ============================================================ */
   function updateTime() {
     const now = new Date();
     document.getElementById('liveTime').textContent =
@@ -937,57 +1553,24 @@
   updateTime();
   setInterval(updateTime, 1000);
 
-  // Toggle valve
-  function toggleValve(el) {
-    el.classList.toggle('on');
-    const statusEl = el.querySelector('.v-status');
-    const label = el.querySelector('.v-label').textContent;
-    if (el.classList.contains('on')) {
-      statusEl.textContent = 'OPEN';
-      statusEl.style.color = '#66bb6a';
-      logEvent(`Valve ${label} OPENED`, 'ok');
-    } else {
-      statusEl.textContent = 'CLOSED';
-      statusEl.style.color = '#8aa88a';
-      logEvent(`Valve ${label} CLOSED`, 'info');
-    }
-  }
-
-  // Log event
-  function logEvent(msg, type) {
-    const log = document.getElementById('logContainer');
-    const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    const icons = { ok: '✓', warn: '⚠', err: '✗', info: 'ℹ' };
-    const cls = { ok: 'ok', warn: 'warn', err: 'err', info: 'info' };
-    const div = document.createElement('div');
-    div.innerHTML = `<span class="timestamp">[${time}]</span> <span class="${cls[type] || 'info'}">${icons[type] || 'ℹ'}</span> ${msg}`;
-    log.insertBefore(div, log.firstChild);
-    // keep max 20 entries
-    while (log.children.length > 20) log.removeChild(log.lastChild);
-  }
-
-  // Clear log
-  function clearLog() {
-    document.getElementById('logContainer').innerHTML = '';
-    logEvent('Log cleared', 'info');
-  }
-
-  // Simulate live sensor updates
   setInterval(() => {
     const tiles = document.querySelectorAll('.sensor-tile .value');
     if (tiles.length >= 2) {
-      // moisture fluctuate
       const moisture = 38 + Math.floor(Math.random() * 10);
       if (tiles[0]) tiles[0].innerHTML = moisture + '<span class="unit">%</span>';
-      // temp fluctuate
       const temp = 24 + Math.floor(Math.random() * 5);
       if (tiles[1]) tiles[1].innerHTML = temp + '<span class="unit">°C</span>';
     }
   }, 8000);
 
-  // Console welcome
-  console.log('%c🌾 KISAAN SHIELD · Smart Crop Control System', 'font-size:16px; font-weight:bold; color:#81c784;');
-  console.log('%cAll controls simulated — ready for demo.', 'color:#8aa88a;');
+  /* ============================================================
+     INIT
+     ============================================================ */
+  translatePage();
+  renderLog();
+
+  console.log('%c🌾 KISAAN SHIELD · Multi-language smart farming dashboard', 'font-size:14px; font-weight:bold; color:#81c784;');
+  console.log('%cLanguages: English, Hindi, Punjabi, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, Assamese, Urdu, Sanskrit, Konkani, Manipuri, Nepali, Sindhi, Kashmiri, Dogri, Russian', 'color:#8aa88a;');
 </script>
 </body>
 </html>
